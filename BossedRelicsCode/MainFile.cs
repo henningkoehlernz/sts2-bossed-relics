@@ -1,4 +1,5 @@
 using System.Reflection;
+using BaseLib.Config;
 using Godot;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Context;
@@ -40,13 +41,12 @@ public partial class MainFile : Node
 
     public static void Initialize()
     {
-        var assembly = Assembly.GetExecutingAssembly();
+        ModConfigRegistry.Register(ModId, new BossedModConfig());
 
+        var assembly = Assembly.GetExecutingAssembly();
         //If you want to use scripts defined in your mod for Godot scenes, uncomment the following line.
         //Godot.Bridge.ScriptManagerBridge.LookupScriptsInAssembly(assembly);
-
         Harmony harmony = new(ModId);
-
         harmony.PatchAll(assembly);
     }
 }
