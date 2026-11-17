@@ -1,5 +1,5 @@
 {
-  "MANGO.description": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
-  "PEAR.description": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
-  "STRAWBERRY.description": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
+  "MANGO.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "PEAR.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "STRAWBERRY.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
 }

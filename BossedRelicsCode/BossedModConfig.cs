@@ -1,4 +1,5 @@
 using BaseLib.Config;
+using MegaCrit.Sts2.Core.Models;
 
 namespace BossedRelics.BossedRelicsCode;
 
@@ -7,4 +8,13 @@ internal class BossedModConfig : SimpleModConfig
    public static bool Mango { get; set; } = true;
    public static bool Pear { get; set; } = true;
    public static bool Strawberry { get; set; } = true;
+
+   public static bool IsBossed(RelicModel relic, bool shouldExist = true)
+   {
+      string relicName = relic.GetType().Name;
+      bool? result = typeof(BossedModConfig).GetProperty(relicName)?.GetValue(null) as bool?;
+      if (shouldExist && result == null)
+         MainFile.Logger.Warn("No config property for " + relicName);
+      return result.GetValueOrDefault(false);
+   }
 }
