@@ -16,7 +16,7 @@ protected string GetLabelText(string labelName, bool slugify = true)
 }
 */
 
-[HarmonyPatch(typeof(ModConfig), "GetLabelText")]
+[HarmonyPatch(typeof(ModConfig), "GetLabelText", typeof(string), typeof(bool))]
 internal static class ModConfigPatch
 {
     [HarmonyPrefix]
