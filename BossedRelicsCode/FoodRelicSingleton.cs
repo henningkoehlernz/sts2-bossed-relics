@@ -15,10 +15,8 @@ public class FoodRelicSingleton() : CustomSingletonModel(HookType.Combat)
         if (player == null || player.Creature.IsDead)
             return;
         Type[] foodRelicTypes = { typeof(Strawberry), typeof(Pear), typeof(Mango) };
-        //LocString variable = new LocString("relics", this.Id.Entry + ".title");
-        //StringHelper.Slugify(type.Name)
         foreach (RelicModel r in player.Relics)
-            if (foodRelicTypes.Contains(r.GetType()))
+            if (foodRelicTypes.Contains(r.GetType()) && BossedModConfig.IsBossed(r))
             {
                 r.Flash();
                 await CreatureCmd.Heal(player.Creature, 1);
