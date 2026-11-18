@@ -1,5 +1,6 @@
 {
   "MANGO.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "NUTRITIOUS_OYSTER.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of your turn, gain [blue]1[/blue] [gold]Block[/gold].",
   "PEAR.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "STRAWBERRY.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
 }
