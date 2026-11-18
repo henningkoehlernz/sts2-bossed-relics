@@ -9,21 +9,26 @@ MegaCrit.Sts2.Core.Models.RelicModel:
 public LocString Description => new LocString("relics", this.Id.Entry + ".description");
 */
 
-[HarmonyPatch(typeof(RelicModel), nameof(RelicModel.Description), MethodType.Getter)]
 internal static class RelicModelPatch
 {
-    [HarmonyPrefix]
-    internal static bool BeforeDescription(RelicModel __instance, ref LocString __result)
+
+    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.Description), MethodType.Getter)]
+    static class DescriptionPatch
     {
-        if (BossedModConfig.IsBossed(__instance, false))
+        [HarmonyPrefix]
+        internal static bool BeforeDescription(RelicModel __instance, ref LocString __result)
         {
-            LocString? description = LocString.GetIfExists("relics", __instance.Id.Entry + ".bossed");
-            if (description != null)
+            if (BossedModConfig.IsBossed(__instance, false))
             {
-                __result = description;
-                return false;
+                LocString? description = LocString.GetIfExists("relics", __instance.Id.Entry + ".bossed");
+                if (description != null)
+                {
+                    __result = description;
+                    return false;
+                }
             }
+            return true;
         }
-        return true;
     }
+
 }

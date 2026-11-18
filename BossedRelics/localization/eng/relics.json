@@ -1,4 +1,5 @@
 {
+  "ARCANE_SCROLL.bossed": "Upon pickup, obtain a random [gold]Rare Card[/gold] to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you play a [gold]Rare Card[/gold] each combat.",
   "CURSED_PEARL.bossed": "Upon pickup, receive [red]Greed[/red]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]3%[/blue].",
   "GOLDEN_PEARL.bossed": "Upon pickup, gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]1%[/blue].",
   "MANGO.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
