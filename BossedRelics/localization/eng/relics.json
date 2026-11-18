@@ -2,6 +2,7 @@
   "MANGO.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "NUTRITIOUS_OYSTER.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of your turn, gain [blue]1[/blue] [gold]Block[/gold].",
   "PEAR.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "PRECARIOUS_SHEARS.bossed": "Upon pickup, remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
   "PRECISE_SCISSORS.bossed": "Upon pickup, remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal costs increase more slowly.",
   "STRAWBERRY.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
 }
