@@ -5,6 +5,8 @@ namespace BossedRelics.BossedRelicsCode;
 
 internal class BossedModConfig : SimpleModConfig
 {
+   public static bool CursedPearl { get; set; } = true;
+   public static bool GoldenPearl { get; set; } = true;
    public static bool Mango { get; set; } = true;
    public static bool NutritiousOyster { get; set; } = true;
    public static bool Pear { get; set; } = true;
