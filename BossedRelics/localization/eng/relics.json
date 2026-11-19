@@ -11,6 +11,8 @@
   "MANGO.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "NEOWS_SACRIFICE.bossed": "Upon pickup, procure [blue]1[/blue] [gold]Ambergris[/gold] and add [blue]1[/blue] [red]Guilty[/red] to your [gold]Deck[/gold]. Combat rewards have a [blue]5-15%[/blue] chance to include extra [gold]Ambergris[/gold].",
   "NEOWS_TALISMAN.bossed": "Upon pickup, [gold]Upgrade[/gold] [blue]1[/blue] of your [gold]Strikes[/gold] and [blue]1[/blue] of your [gold]Defends[/gold]. Increase damage and block of upgraded [gold]Strikes[/gold] and [gold]Defends[/gold] by [blue]1[/blue].",
+  "NEOWS_TORMENT.bossed": "Upon pickup, add [blue]1[/blue] [gold]Neow's Fury[/gold] to your [gold]Deck[/gold]. When you [gold]Exhaust[/gold] a colorless attack, gain [gold]Strength[/gold] equal to its base cost.",
+  "NEW_LEAF.bossed": "Upon pickup, [gold]Transform[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}. When you remove a basic card from your deck, upgrade the next card added.",
   "NUTRITIOUS_OYSTER.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
   "PEAR.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "PRECARIOUS_SHEARS.bossed": "Upon pickup, remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
