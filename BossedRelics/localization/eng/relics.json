@@ -1,11 +1,12 @@
 {
   "ARCANE_SCROLL.bossed": "Upon pickup, obtain a random [gold]Rare Card[/gold] to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you play a [gold]Rare Card[/gold] each combat.",
   "CURSED_PEARL.bossed": "Upon pickup, receive [red]Greed[/red]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]3%[/blue].",
+  "DOWSING_ROD.bossed": "Upon pickup, add [blue]1[/blue] [gold]Dowsing[/gold] to your [gold]Deck[/gold]. The first time you draw an [red]Unplayable Card[/red] each combat, draw a card.",
   "GOLDEN_PEARL.bossed": "Upon pickup, gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]1%[/blue].",
   "MANGO.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "NUTRITIOUS_OYSTER.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
   "PEAR.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "PRECARIOUS_SHEARS.bossed": "Upon pickup, remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
-  "PRECISE_SCISSORS.bossed": "Upon pickup, remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal costs increase more slowly.",
+  "PRECISE_SCISSORS.bossed": "Upon pickup, remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal cost increases are reduced by [blue]80%[/blue].",
   "STRAWBERRY.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
 }
