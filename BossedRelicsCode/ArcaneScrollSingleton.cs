@@ -27,8 +27,7 @@ public class ArcaneScrollSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom combatRoom)
     {
-        Player? player = MainFile.GetPlayer();
-        foreach (RelicModel r in player.Relics)
+        foreach (RelicModel r in MainFile.GetPlayer()?.Relics ?? [])
             if (r is ArcaneScroll)
                 r.Status = RelicStatus.Normal;
     }
