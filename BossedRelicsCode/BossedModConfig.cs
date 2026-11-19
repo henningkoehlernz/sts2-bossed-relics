@@ -13,6 +13,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool Kaleidoscope { get; set; } = true;
    public static bool LeadPaperweight { get; set; } = true;
    public static bool LeafyPoultice { get; set; } = true;
+   public static bool LostCoffer { get; set; } = true;
    public static bool Mango { get; set; } = true;
    public static bool NutritiousOyster { get; set; } = true;
    public static bool Pear { get; set; } = true;

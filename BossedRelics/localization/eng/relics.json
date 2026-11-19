@@ -7,6 +7,7 @@
   "KALEIDOSCOPE.bossed": "Upon pickup, obtain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards} from other characters. Gain {energyPrefix:energyIcons(1)} the first time you play a foreign card each combat.",
   "LEAD_PAPERWEIGHT.bossed": "Upon pickup, choose [blue]1[/blue] of [blue]2[/blue] Colorless cards to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you play a Colorless card each combat.",
   "LEAFY_POULTICE.bossed": "Upon pickup, [gold]Transform[/gold] [blue]1[/blue] of your [gold]Strikes[/gold] and [blue]1[/blue] of your [gold]Defends[/gold] and lose [blue]{MaxHp}[/blue] Max HP. Increase damage and block of non-basic cards by [blue]1[/blue].",
+  "LOST_COFFER.bossed": "Upon pickup, gain [blue]1[/blue] card reward and procure [blue]1[/blue] random potion. When you add a card to your deck, gain [blue]1[/blue] Max HP. When you use a potion, heal [blue]1[/blue] HP.",
   "MANGO.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "NUTRITIOUS_OYSTER.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
   "PEAR.bossed": "Upon pickup, raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
