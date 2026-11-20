@@ -4,7 +4,6 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.CommonUi;
@@ -22,41 +21,43 @@ replacement = Hook.ModifyCardBeingAddedToDeck(runState, replacement, out modifyi
 
 public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
 {
-    // RelicModel.Status is not saved, so we add a new persistent field instead
-    public static readonly SavedSpireField<NewLeaf, bool> Charged = new(() => false, MainFile.ModId + ".Charged");
+    // new persistent field to track relic charges, displayed as counter
+    public static readonly SavedSpireField<NewLeaf, int> Charges = new(() => 0, MainFile.ModId + ".Charges");
 
-    private static RelicStatus ChargedToStatus(bool charged)
+    public static void ModifyCharges(NewLeaf relic, int amount)
     {
-        return charged ? RelicStatus.Active : RelicStatus.Normal;
+        if (amount != 0)
+        {
+            Charges[relic] += amount;
+            relic.InvokeDisplayAmountChanged();
+        }
     }
 
-    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.Status), MethodType.Getter)]
-    static class GetRelicStatusPatch
+    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.DisplayAmount), MethodType.Getter)]
+    static class DisplayAmountPatch
     {
         [HarmonyPrefix]
-        internal static bool BeforeGetStatus(RelicModel __instance, ref RelicStatus __result)
+        internal static bool BeforeGetDisplayAmount(RelicModel __instance, ref int __result)
         {
             if (__instance is NewLeaf relic)
             {
-                __result = ChargedToStatus(Charged[relic]);
+                __result = Charges[relic];
                 return false;
             }
             return true;
         }
     }
 
-    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.Status), MethodType.Setter)]
-    static class SetRelicStatusPatch
+    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.ShowCounter), MethodType.Getter)]
+    static class ShowCounterPatch
     {
         [HarmonyPrefix]
-        internal static bool BeforeSetStatus(RelicModel __instance, RelicStatus value)
+        internal static bool BeforeGetShowCounter(RelicModel __instance, ref bool __result)
         {
-            if (__instance is NewLeaf relic)
+            if (__instance is NewLeaf relic && BossedModConfig.IsBossed(relic))
             {
-                // ensure _status is up to date (may not be after loading), otherwise StatusChanged won't trigger
-                relic._status = ChargedToStatus(Charged[relic]);
-                bool charged = value == RelicStatus.Active;
-                Charged[relic] = charged;
+                __result = true;
+                return false;
             }
             return true;
         }
@@ -69,7 +70,10 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
             return;
         NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
         if (relic != null && BossedModConfig.IsBossed(relic))
-            relic.Status = RelicStatus.Active;
+        {
+            ModifyCharges(relic, 1);
+            MainFile.Logger.Info("New Leaf gained charge from " + card.Id);
+        }
     }
 
     [HarmonyPatch(typeof(CardCmd), nameof(CardCmd.Transform),
@@ -99,17 +103,15 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
         if (card.Owner == MainFile.GetPlayer())
         {
             NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
-            if (relic?.Status == RelicStatus.Active && BossedModConfig.IsBossed(relic))
+            if (relic != null && BossedModConfig.IsBossed(relic) && Charges[relic] > 0
+                && card.IsUpgradable && card.CurrentUpgradeLevel < 1)
             {
                 relic.Flash();
-                relic.Status = RelicStatus.Normal;
-                if (card.IsUpgradable && card.CurrentUpgradeLevel < 1)
-                {
-                    MainFile.Logger.Info("New Leaf upgraded " + card.Id);
-                    newCard = relic.Owner.RunState.CloneCard(card);
-                    CardCmd.Upgrade(newCard);
-                    return true;
-                }
+                ModifyCharges(relic, -1);
+                MainFile.Logger.Info("New Leaf upgraded " + card.Id);
+                newCard = relic.Owner.RunState.CloneCard(card);
+                CardCmd.Upgrade(newCard);
+                return true;
             }
         }
         newCard = null;
