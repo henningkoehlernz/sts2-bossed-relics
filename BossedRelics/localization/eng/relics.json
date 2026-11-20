@@ -15,6 +15,7 @@
   "NEW_LEAF.bossed": "[gold]Transform[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}. When you remove a basic card from your deck, upgrade the next card added.",
   "NUTRITIOUS_OYSTER.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
   "PEAR.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "POMANDER.bossed": "[gold]Upgrade[/gold] a card. Whenever you add a Common card to your [gold]Deck[/gold], [gold]Upgrade[/gold] it.",
   "PRECARIOUS_SHEARS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
   "PRECISE_SCISSORS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal cost increases are reduced by [blue]80%[/blue].",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."

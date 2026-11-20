@@ -16,7 +16,7 @@ public LocString EventDescription
 [HarmonyPatch(typeof(RelicModel))]
 internal static class RelicModelPatch
 {
-    internal static bool BossedDescription(RelicModel __instance, ref LocString __result)
+    private static bool BossedDescription(RelicModel __instance, ref LocString __result)
     {
         if (BossedModConfig.IsBossed(__instance, false))
         {

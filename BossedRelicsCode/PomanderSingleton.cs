@@ -1,0 +1,66 @@
+using BaseLib.Abstracts;
+using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Runs;
+
+namespace BossedRelics.BossedRelicsCode;
+
+public class PomanderSingleton() : CustomSingletonModel(HookType.Run)
+{
+    // copied from EggRelicHelper
+    private static void UpgradeCommonCards(List<CardCreationResult> cards, RelicModel relic)
+    {
+        foreach (CardCreationResult cardResult in cards)
+        {
+            CardModel card = cardResult.Card;
+            if (card.Rarity == CardRarity.Common && card.IsUpgradable)
+            {
+                CardModel newCard = relic.Owner.RunState.CloneCard(card);
+                CardCmd.Upgrade(newCard);
+                cardResult.ModifyCard(newCard, relic);
+            }
+        }
+    }
+
+    public override bool TryModifyCardRewardOptionsLate(Player player, List<CardCreationResult> cardRewards, CardCreationOptions options)
+    {
+        if (player != MainFile.GetPlayer() || options.Flags.HasFlag((Enum) CardCreationFlags.NoHookUpgrades))
+            return false;
+        Pomander? relic = player.GetRelic<Pomander>();
+        if (relic != null && BossedModConfig.IsBossed(relic))
+        {
+            UpgradeCommonCards(cardRewards, relic);
+            return true;
+        }
+        return false;
+    }
+
+    public override void ModifyMerchantCardCreationResults(Player player, List<CardCreationResult> cards)
+    {
+        if (player != MainFile.GetPlayer())
+            return;
+        Pomander? relic = player.GetRelic<Pomander>();
+        if (relic != null && BossedModConfig.IsBossed(relic))
+            UpgradeCommonCards(cards, relic);
+    }
+
+    public override bool TryModifyCardBeingAddedToDeck(CardModel card, out CardModel? newCard)
+    {
+        if (card.Rarity == CardRarity.Common && card.Owner == MainFile.GetPlayer())
+        {
+            Pomander? relic = card.Owner.GetRelic<Pomander>();
+            if (relic != null && BossedModConfig.IsBossed(relic) && card.IsUpgradable && card.CurrentUpgradeLevel < 1)
+            {
+                relic.Flash();
+                newCard = relic.Owner.RunState.CloneCard(card);
+                CardCmd.Upgrade(newCard);
+                return true;
+            }
+        }
+        newCard = null;
+        return false;
+    }
+}
