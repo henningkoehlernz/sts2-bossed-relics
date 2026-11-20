@@ -18,5 +18,6 @@
   "POMANDER.bossed": "[gold]Upgrade[/gold] a card. Whenever you add a Common card to your [gold]Deck[/gold], [gold]Upgrade[/gold] it.",
   "PRECARIOUS_SHEARS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
   "PRECISE_SCISSORS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal cost increases are reduced by [blue]80%[/blue].",
+  "SCROLL_BOXES.bossed": "Choose [blue]1[/blue] of [blue]2[/blue] packs of cards to add to your [gold]Deck[/gold]. Card prices are reduced by [blue]50%[/blue].",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
 }
