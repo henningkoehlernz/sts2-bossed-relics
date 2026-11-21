@@ -17,6 +17,7 @@
   "NEOWS_TORMENT.bossed": "Add [blue]1[/blue] [gold]Neow's Fury[/gold] to your [gold]Deck[/gold]. When you [gold]Exhaust[/gold] a colorless attack, gain [gold]Strength[/gold] equal to its base cost.",
   "NEW_LEAF.bossed": "[gold]Transform[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}. When you remove a basic card from your deck, [gold]Upgrade[/gold] the next card added.",
   "NUTRITIOUS_OYSTER.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
+  "PAELS_GROWTH.bossed": "[gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. Whenever you [gold]Upgrade[/gold] a card in your deck, [gold]Upgrade[/gold] all duplicates.",
   "PEAR.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "POMANDER.bossed": "[gold]Upgrade[/gold] a card. Whenever you add a Common card to your [gold]Deck[/gold], [gold]Upgrade[/gold] it.",
   "PRECARIOUS_SHEARS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
@@ -27,5 +28,7 @@
   "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. Once per floor when you would lose Max HP, gain an equal amount instead.",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "WAR_PAINT.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Skill|Skills}. When you remove an [gold]Upgraded[/gold] skill from your deck, [gold]Upgrade[/gold] another one.",
-  "WHETSTONE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Attack|Attacks}. When you remove an [gold]Upgraded[/gold] attack from your deck, [gold]Upgrade[/gold] another one."
+  "WHETSTONE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Attack|Attacks}. When you remove an [gold]Upgraded[/gold] attack from your deck, [gold]Upgrade[/gold] another one.",
+  "WINGED_BOOTS.bossed": "You may ignore paths when choosing the next rooms to travel to [blue]{Rooms}[/blue] times. Regains a charge when you enter a [gold]Rest Site[/gold].",
+  "WINGED_BOOTS.bossed_used": "Regains a charge when you enter a [gold]Rest Site[/gold]."
 }

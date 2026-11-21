@@ -22,6 +22,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool NeowsTorment { get; set; } = true;
    public static bool NewLeaf { get; set; } = true;
    public static bool NutritiousOyster { get; set; } = true;
+   public static bool PaelsGrowth { get; set; } = true;
    public static bool Pear { get; set; } = true;
    public static bool Pomander { get; set; } = true;
    public static bool PrecariousShears { get; set; } = true;
@@ -32,6 +33,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool Strawberry { get; set; } = true;
    public static bool WarPaint { get; set; } = true;
    public static bool Whetstone { get; set; } = true;
+   public static bool WingedBoots { get; set; } = true;
 
    public static bool IsBossed(RelicModel relic, bool shouldExist = true)
    {
