@@ -14,7 +14,7 @@
   "NEOWS_SACRIFICE.bossed": "Procure [blue]1[/blue] [gold]Ambergris[/gold] and add [blue]1[/blue] [red]Guilty[/red] to your [gold]Deck[/gold]. Combat rewards have a [blue]5-15%[/blue] chance to include extra [gold]Ambergris[/gold].",
   "NEOWS_TALISMAN.bossed": "[gold]Upgrade[/gold] [blue]1[/blue] of your [gold]Strikes[/gold] and [blue]1[/blue] of your [gold]Defends[/gold]. Increase damage and block of upgraded [gold]Strikes[/gold] and [gold]Defends[/gold] by [blue]1[/blue].",
   "NEOWS_TORMENT.bossed": "Add [blue]1[/blue] [gold]Neow's Fury[/gold] to your [gold]Deck[/gold]. When you [gold]Exhaust[/gold] a colorless attack, gain [gold]Strength[/gold] equal to its base cost.",
-  "NEW_LEAF.bossed": "[gold]Transform[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}. When you remove a basic card from your deck, upgrade the next card added.",
+  "NEW_LEAF.bossed": "[gold]Transform[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}. When you remove a basic card from your deck, [gold]Upgrade[/gold] the next card added.",
   "NUTRITIOUS_OYSTER.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
   "PEAR.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "POMANDER.bossed": "[gold]Upgrade[/gold] a card. Whenever you add a Common card to your [gold]Deck[/gold], [gold]Upgrade[/gold] it.",
@@ -24,5 +24,6 @@
   "SILKEN_TRESS.bossed": "[red]Lose[/red] all Gold. [gold]Enchant[/gold] all cards in your first card reward with [purple]Glam[/purple]. At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",
   "SILKEN_TRESS.bossed_used": "At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",
   "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. Once per floor when you would lose Max HP, gain an equal amount instead.",
-  "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
+  "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "WHETSTONE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Attack|Attacks}. When you remove an [gold]Upgraded[/gold] attack from your deck, [gold]Upgrade[/gold] another one."
 }
