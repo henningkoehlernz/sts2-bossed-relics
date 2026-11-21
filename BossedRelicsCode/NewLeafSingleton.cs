@@ -25,13 +25,10 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
     // new persistent field to track relic charges, displayed as counter
     public static readonly SavedSpireField<NewLeaf, int> Charges = new(() => 0, MainFile.ModId + ".Charges");
 
-    public static void ModifyCharges(NewLeaf relic, int amount)
+    private static void ModifyCharges(NewLeaf relic, int amount)
     {
-        if (amount != 0)
-        {
-            Charges[relic] += amount;
-            relic.InvokeDisplayAmountChanged();
-        }
+        Charges[relic] += amount;
+        relic.InvokeDisplayAmountChanged();
     }
 
     [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.DisplayAmount), MethodType.Getter)]
@@ -55,7 +52,7 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
         [HarmonyPrefix]
         internal static bool BeforeGetShowCounter(RelicModel __instance, ref bool __result)
         {
-            if (__instance is NewLeaf relic && BossedModConfig.NewLeaf)
+            if (__instance is NewLeaf && BossedModConfig.NewLeaf)
             {
                 __result = true;
                 return false;

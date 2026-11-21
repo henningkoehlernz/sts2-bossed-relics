@@ -7,6 +7,8 @@
   "KALEIDOSCOPE.bossed": "Obtain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards} from other characters. Gain {energyPrefix:energyIcons(1)} the first time you play a foreign card each combat.",
   "LEAD_PAPERWEIGHT.bossed": "Choose [blue]1[/blue] of [blue]2[/blue] Colorless cards to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you play a Colorless card each combat.",
   "LEAFY_POULTICE.bossed": "[gold]Transform[/gold] [blue]1[/blue] of your [gold]Strikes[/gold] and [blue]1[/blue] of your [gold]Defends[/gold] and lose [blue]{MaxHp}[/blue] Max HP. Increase damage and block of non-basic cards by [blue]1[/blue].",
+  "LIZARD_TAIL.bossed": "When your HP would be reduced to [blue]0[/blue], heal to [green]{Heal}%[/green] of your Max HP instead (regrows after [blue]5[/blue] floors).",
+  "LIZARD_TAIL.bossed_used": "Regrowing ...",
   "LOST_COFFER.bossed": "Gain [blue]1[/blue] card reward and procure [blue]1[/blue] random potion. When you add a card to your deck, gain [blue]1[/blue] Max HP. When you use a potion, heal [blue]1[/blue] HP.",
   "MANGO.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "NEOWS_SACRIFICE.bossed": "Procure [blue]1[/blue] [gold]Ambergris[/gold] and add [blue]1[/blue] [red]Guilty[/red] to your [gold]Deck[/gold]. Combat rewards have a [blue]5-15%[/blue] chance to include extra [gold]Ambergris[/gold].",
