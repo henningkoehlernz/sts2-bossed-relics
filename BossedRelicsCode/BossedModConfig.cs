@@ -29,6 +29,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool SilkenTress { get; set; } = true;
    public static bool Storybook { get; set; } = true;
    public static bool Strawberry { get; set; } = true;
+   public static bool WarPaint { get; set; } = true;
    public static bool Whetstone { get; set; } = true;
 
    public static bool IsBossed(RelicModel relic, bool shouldExist = true)

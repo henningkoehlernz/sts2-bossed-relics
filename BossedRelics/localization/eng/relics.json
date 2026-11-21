@@ -25,5 +25,6 @@
   "SILKEN_TRESS.bossed_used": "At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",
   "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. Once per floor when you would lose Max HP, gain an equal amount instead.",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "WAR_PAINT.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Skill|Skills}. When you remove an [gold]Upgraded[/gold] skill from your deck, [gold]Upgrade[/gold] another one.",
   "WHETSTONE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Attack|Attacks}. When you remove an [gold]Upgraded[/gold] attack from your deck, [gold]Upgrade[/gold] another one."
 }

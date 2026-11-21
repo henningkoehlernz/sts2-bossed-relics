@@ -1,5 +1,4 @@
 using BaseLib.Abstracts;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
@@ -18,15 +17,6 @@ public class WhetstoneSingleton() : CustomSingletonModel(HookType.Run)
             return;
         foreach (RelicModel r in card.Owner.Relics)
             if (r is Whetstone)
-            {
-                List<CardModel> choices = r.Owner.Deck.Cards.Where(c => c.Type == CardType.Attack && c.IsUpgradable).ToList();
-                if (choices.Count > 0)
-                {
-                    r.Flash();
-                    CardModel pick = choices[r.Owner.RunState.Rng.CombatCardSelection.NextInt(choices.Count)];
-                    CardCmd.Upgrade(pick);
-                    MainFile.Logger.Info("Whetstone upgraded " + pick.Id);
-                }
-            }
+                Util.UpgradeRandomCardInDeck(r, CardType.Attack);
     }
 }

@@ -1,4 +1,5 @@
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
@@ -52,4 +53,15 @@ public static class Util
         ];
     }
 
+    public static void UpgradeRandomCardInDeck(RelicModel relic, CardType cardType)
+    {
+        List<CardModel> choices = relic.Owner.Deck.Cards.Where(c => c.Type == cardType && c.IsUpgradable).ToList();
+        if (choices.Count > 0)
+        {
+            relic.Flash();
+            CardModel pick = choices[relic.Owner.RunState.Rng.CombatCardSelection.NextInt(choices.Count)];
+            CardCmd.Upgrade(pick);
+            MainFile.Logger.Info(relic.Id + " upgraded " + pick.Id);
+        }
+    }
 }
