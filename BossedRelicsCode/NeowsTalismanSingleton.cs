@@ -23,7 +23,7 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
             || !cardSource.IsBasicStrikeOrDefend
             || !cardSource.IsUpgraded
             || dealer?.Player is null
-            || dealer != MainFile.GetPlayer()?.Creature)
+            || dealer != Util.GetPlayer()?.Creature)
             return 0;
         int total = 0;
         foreach (RelicModel r in dealer.Player.Relics)
@@ -44,7 +44,7 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
             || cardSource == null
             || !cardSource.IsBasicStrikeOrDefend
             || !cardSource.IsUpgraded
-            || target != MainFile.GetPlayer()?.Creature)
+            || target != Util.GetPlayer()?.Creature)
             return 0;
         int total = 0;
         foreach (RelicModel r in target.Player?.Relics ?? [])

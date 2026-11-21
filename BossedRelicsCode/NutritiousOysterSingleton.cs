@@ -41,7 +41,7 @@ public class NutritiousOysterSingleton() : CustomSingletonModel(HookType.Combat)
     public override async Task AfterCombatEnd(CombatRoom room)
     {
         if (!BossedModConfig.NutritiousOyster) return;
-        foreach (RelicModel r in MainFile.GetPlayer()?.Relics ?? [])
+        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
             if (r is NutritiousOyster)
                 r.Status = RelicStatus.Normal;
     }

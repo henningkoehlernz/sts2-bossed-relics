@@ -23,7 +23,7 @@ public class PreciseScissorsPatch
     {
         if (!BossedModConfig.PreciseScissors)
             return true;
-        Player? player = MainFile.GetPlayer();
+        Player? player = Util.GetPlayer();
         if (player is not null)
         {
             PreciseScissors? relic = player.GetRelic<PreciseScissors>();

@@ -11,7 +11,7 @@ public class PearlRelicSingleton() : CustomSingletonModel(HookType.Run)
 {
     public override async Task AfterRoomEntered(AbstractRoom room)
     {
-        Player? player = MainFile.GetPlayer();
+        Player? player = Util.GetPlayer();
         if (player is null || player.RunState.BaseRoom != room)
             return;
         Dictionary<Type, double> perls = new Dictionary<Type, double>

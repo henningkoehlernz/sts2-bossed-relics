@@ -22,7 +22,7 @@ public class LeafyPoulticeSingleton() : CustomSingletonModel(HookType.Combat)
             || cardSource == null
             || cardSource.Rarity == CardRarity.Basic
             || dealer?.Player is null
-            || dealer != MainFile.GetPlayer()?.Creature)
+            || dealer != Util.GetPlayer()?.Creature)
             return 0;
         int total = 0;
         foreach (RelicModel r in dealer.Player.Relics)
@@ -42,7 +42,7 @@ public class LeafyPoulticeSingleton() : CustomSingletonModel(HookType.Combat)
             || !props.IsPoweredCardOrMonsterMoveBlock()
             || cardSource == null
             || cardSource.Rarity == CardRarity.Basic
-            || target != MainFile.GetPlayer()?.Creature)
+            || target != Util.GetPlayer()?.Creature)
             return 0;
         int total = 0;
         foreach (RelicModel r in target.Player?.Relics ?? [])

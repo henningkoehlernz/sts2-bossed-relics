@@ -1,19 +1,42 @@
 using MegaCrit.Sts2.Core.Combat;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
+using MegaCrit.Sts2.Core.Nodes;
+using MegaCrit.Sts2.Core.Runs;
 
 namespace BossedRelics.BossedRelicsCode;
 
 public static class Util
 {
+    public static RunState? GetRun()
+    {
+        return NGame.Instance?.CurrentRunNode?._state;
+    }
+
+    public static Player? GetPlayer(RunState? runState)
+    {
+        if (runState is null)
+            return null;
+        // Safety net against LocalContext not being initialized yet
+        if (runState._players.Count == 1)
+            return runState._players[0];
+        return LocalContext.GetMe(runState);
+    }
+
+    public static Player? GetPlayer()
+    {
+        return GetPlayer(GetRun());
+    }
+
     // get local player if it's their turn
     public static Player? TurnPlayer(CombatSide side, IEnumerable<Creature> participants)
     {
         if (side != CombatSide.Player)
             return null;
-        Player? player = MainFile.GetPlayer();
+        Player? player = GetPlayer();
         if (player == null || !participants.Contains(player.Creature))
             return null;
         return player;

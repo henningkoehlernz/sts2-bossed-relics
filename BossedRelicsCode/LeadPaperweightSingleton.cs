@@ -30,7 +30,7 @@ public class LeadPaperweightSingleton() : CustomSingletonModel(HookType.Combat)
     public override async Task AfterCombatEnd(CombatRoom combatRoom)
     {
         if (!BossedModConfig.LeadPaperweight) return;
-        foreach (RelicModel r in MainFile.GetPlayer()?.Relics ?? [])
+        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
             if (r is LeadPaperweight)
                 r.Status = RelicStatus.Normal;
     }

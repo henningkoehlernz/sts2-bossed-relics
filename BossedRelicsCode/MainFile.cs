@@ -2,11 +2,7 @@ using System.Reflection;
 using BaseLib.Config;
 using Godot;
 using HarmonyLib;
-using MegaCrit.Sts2.Core.Context;
-using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Modding;
-using MegaCrit.Sts2.Core.Nodes;
-using MegaCrit.Sts2.Core.Runs;
 
 namespace BossedRelics.BossedRelicsCode;
 
@@ -18,26 +14,6 @@ public partial class MainFile : Node
 
     public static MegaCrit.Sts2.Core.Logging.Logger Logger { get; } =
         new(ModId, MegaCrit.Sts2.Core.Logging.LogType.Generic);
-
-    public static RunState? GetRun()
-    {
-        return NGame.Instance?.CurrentRunNode?._state;
-    }
-
-    public static Player? GetPlayer(RunState? runState)
-    {
-        if (runState is null)
-            return null;
-        // Safety net against LocalContext not being initialized yet
-        if (runState._players.Count == 1)
-            return runState._players[0];
-        return LocalContext.GetMe(runState);
-    }
-
-    public static Player? GetPlayer()
-    {
-        return GetPlayer(GetRun());
-    }
 
     public static void Initialize()
     {

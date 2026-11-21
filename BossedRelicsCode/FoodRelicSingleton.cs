@@ -11,7 +11,7 @@ public class FoodRelicSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCombatVictory(CombatRoom room)
     {
-        Player? player = MainFile.GetPlayer();
+        Player? player = Util.GetPlayer();
         if (player == null || player.Creature.IsDead)
             return;
         Type[] foodRelicTypes = { typeof(Strawberry), typeof(Pear), typeof(Mango) };
