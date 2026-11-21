@@ -19,5 +19,7 @@
   "PRECARIOUS_SHEARS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
   "PRECISE_SCISSORS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal cost increases are reduced by [blue]80%[/blue].",
   "SCROLL_BOXES.bossed": "Choose [blue]1[/blue] of [blue]2[/blue] packs of cards to add to your [gold]Deck[/gold]. Card prices are reduced by [blue]50%[/blue].",
+  "SILKEN_TRESS.bossed": "[red]Lose[/red] all Gold. [gold]Enchant[/gold] all cards in your first card reward with [purple]Glam[/purple]. At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",
+  "SILKEN_TRESS.bossed_used": "At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP."
 }
