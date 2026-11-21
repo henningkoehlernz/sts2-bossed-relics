@@ -14,12 +14,18 @@ public class FoodRelicSingleton() : CustomSingletonModel(HookType.Combat)
         Player? player = Util.GetPlayer();
         if (player == null || player.Creature.IsDead)
             return;
-        Type[] foodRelicTypes = { typeof(Strawberry), typeof(Pear), typeof(Mango) };
+        Dictionary<Type, int> foodRelicTypes = new Dictionary<Type, int>
+        {
+            [typeof(Strawberry)] = 1,
+            [typeof(Mango)] = 1,
+            [typeof(Pear)] = 1,
+            [typeof(LoomingFruit)] = 3,
+        };
         foreach (RelicModel r in player.Relics)
-            if (foodRelicTypes.Contains(r.GetType()) && BossedModConfig.IsBossed(r))
+            if (foodRelicTypes.ContainsKey(r.GetType()) && BossedModConfig.IsBossed(r))
             {
                 r.Flash();
-                await CreatureCmd.Heal(player.Creature, 1);
+                await CreatureCmd.Heal(player.Creature, foodRelicTypes[r.GetType()]);
             }
     }
 }
