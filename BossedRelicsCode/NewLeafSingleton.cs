@@ -3,6 +3,7 @@ using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
@@ -68,7 +69,7 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
     {
         if (!BossedModConfig.NewLeaf
             || card.Rarity != CardRarity.Basic
-            || card.Owner != MainFile.GetPlayer())
+            || !LocalContext.IsMe(card.Owner))
             return;
         NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
         if (relic != null)
@@ -102,7 +103,7 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
 
     public override bool TryModifyCardBeingAddedToDeck(CardModel card, out CardModel? newCard)
     {
-        if (BossedModConfig.NewLeaf && card.Owner == MainFile.GetPlayer())
+        if (BossedModConfig.NewLeaf && LocalContext.IsMe(card.Owner))
         {
             NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
             if (relic != null

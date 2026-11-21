@@ -1,4 +1,5 @@
 using BaseLib.Abstracts;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Potions;
@@ -16,7 +17,7 @@ public class NeowsSacrificeSingleton() : CustomSingletonModel(HookType.Run)
             || room is null
             || !room.RoomType.IsCombatRoom()
             || room.RoomType == RoomType.Boss && player.RunState.CurrentActIndex >= player.RunState.Acts.Count - 1
-            || player != MainFile.GetPlayer())
+            || !LocalContext.IsMe(player))
             return false;
         NeowsSacrifice? relic = player.GetRelic<NeowsSacrifice>();
         if (relic is not null)

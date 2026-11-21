@@ -1,6 +1,7 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -18,7 +19,7 @@ public class NutritiousOysterSingleton() : CustomSingletonModel(HookType.Combat)
     {
         if (!BossedModConfig.NutritiousOyster
             || cardPlay.Card.Type != CardType.Attack
-            || cardPlay.Player != MainFile.GetPlayer())
+            || !LocalContext.IsMe(cardPlay.Player))
             return;
         foreach (RelicModel r in cardPlay.Player.Relics)
             if (r is NutritiousOyster)

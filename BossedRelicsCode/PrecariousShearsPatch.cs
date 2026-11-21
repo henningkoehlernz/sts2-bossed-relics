@@ -1,4 +1,5 @@
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Nodes.Screens.Shops;
 
@@ -19,8 +20,12 @@ public class PrecariousShearsPatch
     [HarmonyPrefix]
     internal static bool BeforeOnCardRemovalUsed(NMerchantCardRemoval __instance)
     {
-        PrecariousShears? relic = __instance.Player?.GetRelic<PrecariousShears>();
-        if (relic is not null && BossedModConfig.PrecariousShears)
+        if (!BossedModConfig.PrecariousShears
+            || __instance.Player == null
+            || !LocalContext.IsMe(__instance.Player))
+            return true;
+        PrecariousShears? relic = __instance.Player.GetRelic<PrecariousShears>();
+        if (relic is not null)
         {
             __instance._removalEntry.CalcCost();
             return false;

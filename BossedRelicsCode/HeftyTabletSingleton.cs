@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
@@ -13,7 +14,7 @@ public class HeftyTabletSingleton() : CustomSingletonModel(HookType.Combat)
     {
         if (!BossedModConfig.HeftyTablet
             || cardPlay.Card.Rarity != CardRarity.Rare
-            || cardPlay.Player != MainFile.GetPlayer())
+            || !LocalContext.IsMe(cardPlay.Player))
             return;
         HeftyTablet? relic = cardPlay.Player.GetRelic<HeftyTablet>();
         if (relic != null)

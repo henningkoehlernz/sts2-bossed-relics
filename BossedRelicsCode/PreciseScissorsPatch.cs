@@ -21,11 +21,13 @@ public class PreciseScissorsPatch
     [HarmonyPrefix]
     internal static bool BeforePriceIncrease(MerchantCardRemovalEntry __instance, ref int __result)
     {
+        if (!BossedModConfig.PreciseScissors)
+            return true;
         Player? player = MainFile.GetPlayer();
         if (player is not null)
         {
             PreciseScissors? relic = player.GetRelic<PreciseScissors>();
-            if (relic is not null && BossedModConfig.PreciseScissors)
+            if (relic is not null)
             {
                 __result = AscensionHelper.GetValueIfAscension(AscensionLevel.Inflation, 10, 5);
                 return false;

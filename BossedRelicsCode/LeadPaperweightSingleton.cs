@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -15,7 +16,7 @@ public class LeadPaperweightSingleton() : CustomSingletonModel(HookType.Combat)
     {
         if (!BossedModConfig.LeadPaperweight
             || !cardPlay.Card.Pool.IsColorless
-            || cardPlay.Player != MainFile.GetPlayer())
+            || !LocalContext.IsMe(cardPlay.Player))
             return;
         foreach (RelicModel r in cardPlay.Player.Relics)
             if (r is LeadPaperweight && r.Status != RelicStatus.Disabled)

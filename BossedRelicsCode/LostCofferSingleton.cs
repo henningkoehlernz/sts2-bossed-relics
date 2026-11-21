@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
@@ -16,7 +17,7 @@ public class LostCofferSingleton() : CustomSingletonModel(HookType.Run)
     {
         if (!BossedModConfig.LostCoffer
             || card.Pile?.Type != PileType.Deck
-            || card.Owner != MainFile.GetPlayer())
+            || !LocalContext.IsMe(card.Owner))
             return;
         foreach (RelicModel r in card.Owner.Relics)
             if (r is LostCoffer)
@@ -29,7 +30,7 @@ public class LostCofferSingleton() : CustomSingletonModel(HookType.Run)
     public override async Task AfterPotionUsed(PotionModel potion, Creature? target)
     {
         if (!BossedModConfig.LostCoffer
-            || potion.Owner != MainFile.GetPlayer())
+            || !LocalContext.IsMe(potion.Owner))
             return;
         foreach (RelicModel r in potion.Owner.Relics)
             if (r is LostCoffer)

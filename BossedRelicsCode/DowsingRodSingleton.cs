@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Entities.Cards;
@@ -14,7 +15,8 @@ public class DowsingRodSingleton() : CustomSingletonModel(HookType.Combat)
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
         if (!BossedModConfig.DowsingRod
-            || !card.Keywords.Contains(CardKeyword.Unplayable))
+            || !card.Keywords.Contains(CardKeyword.Unplayable)
+            || !LocalContext.IsMe(card.Owner))
             return;
         foreach (RelicModel r in card.Owner.Relics)
             if (r is DowsingRod && r.Status != RelicStatus.Disabled)

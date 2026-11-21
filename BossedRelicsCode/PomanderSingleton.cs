@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
@@ -29,7 +30,7 @@ public class PomanderSingleton() : CustomSingletonModel(HookType.Run)
     {
         if (!BossedModConfig.Pomander
             || options.Flags.HasFlag(CardCreationFlags.NoHookUpgrades)
-            || player != MainFile.GetPlayer())
+            || !LocalContext.IsMe(player))
             return false;
         Pomander? relic = player.GetRelic<Pomander>();
         if (relic != null)
@@ -43,7 +44,7 @@ public class PomanderSingleton() : CustomSingletonModel(HookType.Run)
     public override void ModifyMerchantCardCreationResults(Player player, List<CardCreationResult> cards)
     {
         if (!BossedModConfig.Pomander
-            || player != MainFile.GetPlayer())
+            || !LocalContext.IsMe(player))
             return;
         Pomander? relic = player.GetRelic<Pomander>();
         if (relic != null)
@@ -54,7 +55,7 @@ public class PomanderSingleton() : CustomSingletonModel(HookType.Run)
     {
         if (BossedModConfig.Pomander
             && card.Rarity == CardRarity.Common
-            && card.Owner == MainFile.GetPlayer())
+            && !LocalContext.IsMe(card.Owner))
         {
             Pomander? relic = card.Owner.GetRelic<Pomander>();
             if (relic != null && card.IsUpgradable && card.CurrentUpgradeLevel < 1)
