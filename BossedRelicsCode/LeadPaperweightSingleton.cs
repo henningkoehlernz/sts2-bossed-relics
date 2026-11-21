@@ -13,10 +13,12 @@ public class LeadPaperweightSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!cardPlay.Card.Pool.IsColorless || cardPlay.Player != MainFile.GetPlayer())
+        if (!BossedModConfig.LeadPaperweight
+            || !cardPlay.Card.Pool.IsColorless
+            || cardPlay.Player != MainFile.GetPlayer())
             return;
         foreach (RelicModel r in cardPlay.Player.Relics)
-            if (r is LeadPaperweight && BossedModConfig.IsBossed(r) && r.Status != RelicStatus.Disabled)
+            if (r is LeadPaperweight && r.Status != RelicStatus.Disabled)
             {
                 r.Flash();
                 await PlayerCmd.GainEnergy(1, r.Owner);
@@ -26,6 +28,7 @@ public class LeadPaperweightSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom combatRoom)
     {
+        if (!BossedModConfig.LeadPaperweight) return;
         foreach (RelicModel r in MainFile.GetPlayer()?.Relics ?? [])
             if (r is LeadPaperweight)
                 r.Status = RelicStatus.Normal;

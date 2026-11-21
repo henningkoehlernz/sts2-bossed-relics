@@ -13,10 +13,11 @@ public class DowsingRodSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardDrawn(PlayerChoiceContext choiceContext, CardModel card, bool fromHandDraw)
     {
-        if (!card.Keywords.Contains(CardKeyword.Unplayable))
+        if (!BossedModConfig.DowsingRod
+            || !card.Keywords.Contains(CardKeyword.Unplayable))
             return;
         foreach (RelicModel r in card.Owner.Relics)
-            if (r is DowsingRod && r.Status != RelicStatus.Disabled && BossedModConfig.IsBossed(r))
+            if (r is DowsingRod && r.Status != RelicStatus.Disabled)
             {
                 r.Flash();
                 r.Status = RelicStatus.Disabled;
@@ -26,8 +27,9 @@ public class DowsingRodSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
+        if (!BossedModConfig.DowsingRod) return;
         foreach (RelicModel r in MainFile.GetPlayer()?.Relics ?? [])
-            if (r is DowsingRod && BossedModConfig.IsBossed(r))
+            if (r is DowsingRod)
                 r.Status = RelicStatus.Normal;
     }
 }

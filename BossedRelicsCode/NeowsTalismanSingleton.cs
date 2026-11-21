@@ -17,7 +17,8 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (!props.IsPoweredAttack()
+        if (!BossedModConfig.NeowsTalisman
+            || !props.IsPoweredAttack()
             || cardSource == null
             || !cardSource.IsBasicStrikeOrDefend
             || !cardSource.IsUpgraded
@@ -26,7 +27,7 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
             return 0;
         int total = 0;
         foreach (RelicModel r in dealer.Player.Relics)
-            if (r is NeowsTalisman && BossedModConfig.IsBossed(r))
+            if (r is NeowsTalisman)
                 total++;
         return total;
     }
@@ -38,7 +39,8 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (!props.IsPoweredCardOrMonsterMoveBlock()
+        if (!BossedModConfig.NeowsTalisman
+            || !props.IsPoweredCardOrMonsterMoveBlock()
             || cardSource == null
             || !cardSource.IsBasicStrikeOrDefend
             || !cardSource.IsUpgraded
@@ -46,7 +48,7 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
             return 0;
         int total = 0;
         foreach (RelicModel r in target.Player?.Relics ?? [])
-            if (r is NeowsTalisman && BossedModConfig.IsBossed(r))
+            if (r is NeowsTalisman)
                 total++;
         return total;
     }

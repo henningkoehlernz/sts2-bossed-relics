@@ -25,7 +25,7 @@ public class PreciseScissorsPatch
         if (player is not null)
         {
             PreciseScissors? relic = player.GetRelic<PreciseScissors>();
-            if (relic is not null && BossedModConfig.IsBossed(relic))
+            if (relic is not null && BossedModConfig.PreciseScissors)
             {
                 __result = AscensionHelper.GetValueIfAscension(AscensionLevel.Inflation, 10, 5);
                 return false;

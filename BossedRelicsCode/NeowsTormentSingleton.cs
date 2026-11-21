@@ -12,11 +12,15 @@ public class NeowsTormentSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
+        if (!BossedModConfig.NeowsTorment
+            || !card.Pool.IsColorless || card.Type != CardType.Attack
+            || card.Owner != MainFile.GetPlayer())
+            return;
         int cost = card.EnergyCost.Canonical;
-        if (!card.Pool.IsColorless || card.Type != CardType.Attack || cost <= 0 || card.Owner != MainFile.GetPlayer())
+        if (cost <= 0)
             return;
         foreach (RelicModel r in card.Owner.Relics)
-            if (r is NeowsTorment && BossedModConfig.IsBossed(r))
+            if (r is NeowsTorment)
             {
                 r.Flash();
                 await PowerCmd.Apply<StrengthPower>(choiceContext, r.Owner.Creature, cost, r.Owner.Creature, null);

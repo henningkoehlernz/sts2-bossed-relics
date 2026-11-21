@@ -13,8 +13,9 @@ public class SilkenTressSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
+        if (!BossedModConfig.SilkenTress) return;
         foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is SilkenTress && BossedModConfig.IsBossed(r))
+            if (r is SilkenTress)
             {
                 Glam glam = ModelDb.Enchantment<Glam>();
                 List<CardModel> choices = Util.CombatPile(r.Owner).Where(glam.CanEnchant).ToList();

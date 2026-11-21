@@ -54,7 +54,7 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
         [HarmonyPrefix]
         internal static bool BeforeGetShowCounter(RelicModel __instance, ref bool __result)
         {
-            if (__instance is NewLeaf relic && BossedModConfig.IsBossed(relic))
+            if (__instance is NewLeaf relic && BossedModConfig.NewLeaf)
             {
                 __result = true;
                 return false;
@@ -66,10 +66,12 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
     // needed for both card removal and transform
     private static void HandleCardRemoval(CardModel card)
     {
-        if (card.Rarity != CardRarity.Basic || card.Owner != MainFile.GetPlayer())
+        if (!BossedModConfig.NewLeaf
+            || card.Rarity != CardRarity.Basic
+            || card.Owner != MainFile.GetPlayer())
             return;
         NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
-        if (relic != null && BossedModConfig.IsBossed(relic))
+        if (relic != null)
         {
             ModifyCharges(relic, 1);
             MainFile.Logger.Info("New Leaf gained charge from " + card.Id);
@@ -100,11 +102,13 @@ public class NewLeafSingleton() : CustomSingletonModel(HookType.Run)
 
     public override bool TryModifyCardBeingAddedToDeck(CardModel card, out CardModel? newCard)
     {
-        if (card.Owner == MainFile.GetPlayer())
+        if (BossedModConfig.NewLeaf && card.Owner == MainFile.GetPlayer())
         {
             NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
-            if (relic != null && BossedModConfig.IsBossed(relic) && Charges[relic] > 0
-                && card.IsUpgradable && card.CurrentUpgradeLevel < 1)
+            if (relic != null
+                && Charges[relic] > 0
+                && card.IsUpgradable
+                && card.CurrentUpgradeLevel < 1)
             {
                 relic.Flash();
                 ModifyCharges(relic, -1);

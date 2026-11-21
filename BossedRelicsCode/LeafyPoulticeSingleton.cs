@@ -17,7 +17,8 @@ public class LeafyPoulticeSingleton() : CustomSingletonModel(HookType.Combat)
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (!props.IsPoweredAttack()
+        if (!BossedModConfig.LeafyPoultice
+            || !props.IsPoweredAttack()
             || cardSource == null
             || cardSource.Rarity == CardRarity.Basic
             || dealer?.Player is null
@@ -25,7 +26,7 @@ public class LeafyPoulticeSingleton() : CustomSingletonModel(HookType.Combat)
             return 0;
         int total = 0;
         foreach (RelicModel r in dealer.Player.Relics)
-            if (r is LeafyPoultice && BossedModConfig.IsBossed(r))
+            if (r is LeafyPoultice)
                 total++;
         return total;
     }
@@ -37,14 +38,15 @@ public class LeafyPoulticeSingleton() : CustomSingletonModel(HookType.Combat)
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (!props.IsPoweredCardOrMonsterMoveBlock()
+        if (!BossedModConfig.LeafyPoultice
+            || !props.IsPoweredCardOrMonsterMoveBlock()
             || cardSource == null
             || cardSource.Rarity == CardRarity.Basic
             || target != MainFile.GetPlayer()?.Creature)
             return 0;
         int total = 0;
         foreach (RelicModel r in target.Player?.Relics ?? [])
-            if (r is LeafyPoultice && BossedModConfig.IsBossed(r))
+            if (r is LeafyPoultice)
                 total++;
         return total;
     }

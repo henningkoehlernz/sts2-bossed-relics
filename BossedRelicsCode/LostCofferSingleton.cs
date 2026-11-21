@@ -14,10 +14,12 @@ public class LostCofferSingleton() : CustomSingletonModel(HookType.Run)
         PileType oldPileType,
         AbstractModel? clonedBy)
     {
-        if (card.Pile?.Type != PileType.Deck || card.Owner != MainFile.GetPlayer())
+        if (!BossedModConfig.LostCoffer
+            || card.Pile?.Type != PileType.Deck
+            || card.Owner != MainFile.GetPlayer())
             return;
         foreach (RelicModel r in card.Owner.Relics)
-            if (r is LostCoffer && BossedModConfig.IsBossed(r))
+            if (r is LostCoffer)
             {
                 r.Flash();
                 await CreatureCmd.GainMaxHp(r.Owner.Creature, 1);
@@ -26,10 +28,11 @@ public class LostCofferSingleton() : CustomSingletonModel(HookType.Run)
 
     public override async Task AfterPotionUsed(PotionModel potion, Creature? target)
     {
-        if (potion.Owner != MainFile.GetPlayer())
+        if (!BossedModConfig.LostCoffer
+            || potion.Owner != MainFile.GetPlayer())
             return;
         foreach (RelicModel r in potion.Owner.Relics)
-            if (r is LostCoffer && BossedModConfig.IsBossed(r))
+            if (r is LostCoffer)
             {
                 r.Flash();
                 await CreatureCmd.Heal(potion.Owner.Creature, 1);

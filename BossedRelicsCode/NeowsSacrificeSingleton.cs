@@ -12,13 +12,14 @@ public class NeowsSacrificeSingleton() : CustomSingletonModel(HookType.Run)
 {
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
-        if (room is null
+        if (!BossedModConfig.NeowsSacrifice
+            || room is null
             || !room.RoomType.IsCombatRoom()
             || room.RoomType == RoomType.Boss && player.RunState.CurrentActIndex >= player.RunState.Acts.Count - 1
             || player != MainFile.GetPlayer())
             return false;
         NeowsSacrifice? relic = player.GetRelic<NeowsSacrifice>();
-        if (relic is not null && BossedModConfig.IsBossed(relic))
+        if (relic is not null)
         {
             int chance = room.RoomType == RoomType.Boss ? 15 : room.RoomType == RoomType.Elite ? 10 : 5;
             int roll = player.PlayerRng.Rewards.NextInt() % 100;

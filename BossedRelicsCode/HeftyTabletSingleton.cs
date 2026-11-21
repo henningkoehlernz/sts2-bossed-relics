@@ -11,10 +11,12 @@ public class HeftyTabletSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Rarity != CardRarity.Rare || cardPlay.Player != MainFile.GetPlayer())
+        if (!BossedModConfig.HeftyTablet
+            || cardPlay.Card.Rarity != CardRarity.Rare
+            || cardPlay.Player != MainFile.GetPlayer())
             return;
         HeftyTablet? relic = cardPlay.Player.GetRelic<HeftyTablet>();
-        if (relic != null && BossedModConfig.IsBossed(relic))
+        if (relic != null)
         {
             bool cursesFound = false;
             // clone GetCards result to avoid modifying the list we iterate over

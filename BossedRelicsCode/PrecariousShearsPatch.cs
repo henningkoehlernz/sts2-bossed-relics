@@ -20,7 +20,7 @@ public class PrecariousShearsPatch
     internal static bool BeforeOnCardRemovalUsed(NMerchantCardRemoval __instance)
     {
         PrecariousShears? relic = __instance.Player?.GetRelic<PrecariousShears>();
-        if (relic is not null && BossedModConfig.IsBossed(relic))
+        if (relic is not null && BossedModConfig.PrecariousShears)
         {
             __instance._removalEntry.CalcCost();
             return false;

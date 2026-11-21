@@ -27,10 +27,12 @@ public class PomanderSingleton() : CustomSingletonModel(HookType.Run)
 
     public override bool TryModifyCardRewardOptionsLate(Player player, List<CardCreationResult> cardRewards, CardCreationOptions options)
     {
-        if (player != MainFile.GetPlayer() || options.Flags.HasFlag((Enum) CardCreationFlags.NoHookUpgrades))
+        if (!BossedModConfig.Pomander
+            || options.Flags.HasFlag(CardCreationFlags.NoHookUpgrades)
+            || player != MainFile.GetPlayer())
             return false;
         Pomander? relic = player.GetRelic<Pomander>();
-        if (relic != null && BossedModConfig.IsBossed(relic))
+        if (relic != null)
         {
             UpgradeCommonCards(cardRewards, relic);
             return true;
@@ -40,19 +42,22 @@ public class PomanderSingleton() : CustomSingletonModel(HookType.Run)
 
     public override void ModifyMerchantCardCreationResults(Player player, List<CardCreationResult> cards)
     {
-        if (player != MainFile.GetPlayer())
+        if (!BossedModConfig.Pomander
+            || player != MainFile.GetPlayer())
             return;
         Pomander? relic = player.GetRelic<Pomander>();
-        if (relic != null && BossedModConfig.IsBossed(relic))
+        if (relic != null)
             UpgradeCommonCards(cards, relic);
     }
 
     public override bool TryModifyCardBeingAddedToDeck(CardModel card, out CardModel? newCard)
     {
-        if (card.Rarity == CardRarity.Common && card.Owner == MainFile.GetPlayer())
+        if (BossedModConfig.Pomander
+            && card.Rarity == CardRarity.Common
+            && card.Owner == MainFile.GetPlayer())
         {
             Pomander? relic = card.Owner.GetRelic<Pomander>();
-            if (relic != null && BossedModConfig.IsBossed(relic) && card.IsUpgradable && card.CurrentUpgradeLevel < 1)
+            if (relic != null && card.IsUpgradable && card.CurrentUpgradeLevel < 1)
             {
                 relic.Flash();
                 newCard = relic.Owner.RunState.CloneCard(card);

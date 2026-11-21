@@ -16,10 +16,12 @@ public class NutritiousOysterSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (cardPlay.Card.Type != CardType.Attack || cardPlay.Player != MainFile.GetPlayer())
+        if (!BossedModConfig.NutritiousOyster
+            || cardPlay.Card.Type != CardType.Attack
+            || cardPlay.Player != MainFile.GetPlayer())
             return;
         foreach (RelicModel r in cardPlay.Player.Relics)
-            if (r is NutritiousOyster && BossedModConfig.IsBossed(r))
+            if (r is NutritiousOyster)
                 r.Status = RelicStatus.Disabled;
     }
 
@@ -29,22 +31,25 @@ public class NutritiousOysterSingleton() : CustomSingletonModel(HookType.Combat)
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
+        if (!BossedModConfig.NutritiousOyster) return;
         foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is NutritiousOyster && BossedModConfig.IsBossed(r))
+            if (r is NutritiousOyster)
                 r.Status = RelicStatus.Active;
     }
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
+        if (!BossedModConfig.NutritiousOyster) return;
         foreach (RelicModel r in MainFile.GetPlayer()?.Relics ?? [])
-            if (r is NutritiousOyster && BossedModConfig.IsBossed(r))
+            if (r is NutritiousOyster)
                 r.Status = RelicStatus.Normal;
     }
 
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
+        if (!BossedModConfig.NutritiousOyster) return;
         foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is NutritiousOyster && r.Status != RelicStatus.Disabled && BossedModConfig.IsBossed(r))
+            if (r is NutritiousOyster && r.Status != RelicStatus.Disabled)
             {
                 r.Flash();
                 await CreatureCmd.GainBlock(r.Owner.Creature, 2, ValueProp.Unpowered, null);
