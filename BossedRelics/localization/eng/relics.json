@@ -26,6 +26,8 @@
   "SCROLL_BOXES.bossed": "Choose [blue]1[/blue] of [blue]2[/blue] packs of cards to add to your [gold]Deck[/gold]. Card prices are reduced by [blue]50%[/blue].",
   "SILKEN_TRESS.bossed": "[red]Lose[/red] all Gold. [gold]Enchant[/gold] all cards in your first card reward with [purple]Glam[/purple]. At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",
   "SILKEN_TRESS.bossed_used": "At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",
+  "SILVER_CRUCIBLE.bossed": "The first [blue]{Cards}[/blue] card rewards you see are [gold]Upgraded[/gold]. The first Treasure Chest you open is [red]empty[/red]. Increase damage and block of [gold]Upgraded[/gold] cards by [blue]1[/blue].",
+  "SILVER_CRUCIBLE.bossed_used": "Increase damage and block of [gold]Upgraded[/gold] cards by [blue]1[/blue].",
   "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. Once per floor when you would lose Max HP, gain an equal amount instead.",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "WAR_PAINT.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Skill|Skills}. When you remove an [gold]Upgraded[/gold] skill from your deck, [gold]Upgrade[/gold] another one.",
