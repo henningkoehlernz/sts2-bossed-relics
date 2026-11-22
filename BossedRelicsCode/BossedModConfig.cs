@@ -36,6 +36,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool WarPaint { get; set; } = true;
    public static bool Whetstone { get; set; } = true;
    public static bool WingedBoots { get; set; } = true;
+   public static bool YummyCookie { get; set; } = true;
 
    public static bool IsBossed(RelicModel relic, bool shouldExist = true)
    {

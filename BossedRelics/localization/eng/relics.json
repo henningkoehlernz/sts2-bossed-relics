@@ -33,5 +33,6 @@
   "WAR_PAINT.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Skill|Skills}. When you remove an [gold]Upgraded[/gold] skill from your deck, [gold]Upgrade[/gold] another one.",
   "WHETSTONE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Attack|Attacks}. When you remove an [gold]Upgraded[/gold] attack from your deck, [gold]Upgrade[/gold] another one.",
   "WINGED_BOOTS.bossed": "You may ignore paths when choosing the next rooms to travel to [blue]{Rooms}[/blue] times. Regains a charge when you enter a [gold]Rest Site[/gold].",
-  "WINGED_BOOTS.bossed_used": "Regains a charge when you enter a [gold]Rest Site[/gold]."
+  "WINGED_BOOTS.bossed_used": "Regains a charge when you enter a [gold]Rest Site[/gold].",
+  "YUMMY_COOKIE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}. At the end of combat, heal [green]1[/green] HP for every [blue]{Cards}[/blue] [gold]Upgraded[/gold] cards in your deck."
 }
