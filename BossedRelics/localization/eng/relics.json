@@ -2,6 +2,7 @@
   "ARCANE_SCROLL.bossed": "Obtain a random [gold]Rare Card[/gold] to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you play a [gold]Rare Card[/gold] each combat.",
   "CURSED_PEARL.bossed": "Receive [red]Greed[/red]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]3%[/blue].",
   "DOWSING_ROD.bossed": "Add [blue]1[/blue] [gold]Dowsing[/gold] to your [gold]Deck[/gold]. The first time you draw an [red]Unplayable Card[/red] each combat, draw a card.",
+  "EMPTY_CAGE.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you shuffle your draw pile each turn.",
   "GOLDEN_PEARL.bossed": "Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]1%[/blue].",
   "HEFTY_TABLET.bossed": "Choose [blue]1[/blue] of [blue]{Cards}[/blue] Rare cards to add to your [gold]Deck[/gold], and add [blue]1[/blue] [red]Injury[/red] to your [gold]Deck[/gold]. Whenever you play a Rare card, exhaust all [red]Curses[/red] in your hand.",
   "KALEIDOSCOPE.bossed": "Obtain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards} from other characters. Gain {energyPrefix:energyIcons(1)} the first time you play a foreign card each combat.",
