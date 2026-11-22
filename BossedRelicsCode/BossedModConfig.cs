@@ -23,6 +23,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool NewLeaf { get; set; } = true;
    public static bool NutritiousOyster { get; set; } = true;
    public static bool PaelsGrowth { get; set; } = true;
+   public static bool PaelsHorn { get; set; } = true;
    public static bool Pear { get; set; } = true;
    public static bool Pomander { get; set; } = true;
    public static bool PrecariousShears { get; set; } = true;

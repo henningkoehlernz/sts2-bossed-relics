@@ -18,6 +18,7 @@
   "NEW_LEAF.bossed": "[gold]Transform[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}. When you remove a basic card from your deck, [gold]Upgrade[/gold] the next card added.",
   "NUTRITIOUS_OYSTER.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
   "PAELS_GROWTH.bossed": "[gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. Whenever you [gold]Upgrade[/gold] a card in your deck, [gold]Upgrade[/gold] all duplicates.",
+  "PAELS_HORN.bossed": "Add [blue]2[/blue] [gold]Relax[/gold] to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} whenever you play a card costing {energyPrefix:energyIcons(3)} or more.",
   "PEAR.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "POMANDER.bossed": "[gold]Upgrade[/gold] a card. Whenever you add a Common card to your [gold]Deck[/gold], [gold]Upgrade[/gold] it.",
   "PRECARIOUS_SHEARS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
