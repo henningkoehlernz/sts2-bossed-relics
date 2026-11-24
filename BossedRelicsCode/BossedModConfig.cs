@@ -36,6 +36,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool SignetRing { get; set; } = true;
    public static bool SilkenTress { get; set; } = true;
    public static bool SilverCrucible { get; set; } = true;
+   public static bool SmallCapsule { get; set; } = true;
    public static bool Storybook { get; set; } = true;
    public static bool Strawberry { get; set; } = true;
    public static bool WarPaint { get; set; } = true;
