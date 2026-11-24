@@ -3,11 +3,13 @@ using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.HoverTips;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Orbs;
 using MegaCrit.Sts2.Core.Models.Relics;
+using MegaCrit.Sts2.Core.Rooms;
 
 namespace BossedRelics.BossedRelicsCode;
 
@@ -38,8 +40,22 @@ public class ElectricShrympSingleton() : CustomSingletonModel(HookType.Combat)
         foreach (RelicModel r in cardPlay.Player.Relics)
             if (r is ElectricShrymp)
             {
-                r.Flash();
-                await OrbCmd.Channel<LightningOrb>(choiceContext, r.Owner);
+                if (r.Status == RelicStatus.Active)
+                {
+                    r.Flash();
+                    r.Status = RelicStatus.Normal;
+                    await OrbCmd.Channel<LightningOrb>(choiceContext, r.Owner);
+                }
+                else
+                    r.Status = RelicStatus.Active;
             }
+    }
+
+    public override async Task AfterCombatEnd(CombatRoom room)
+    {
+        if (!BossedModConfig.ElectricShrymp) return;
+        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
+            if (r is ElectricShrymp)
+                r.Status = RelicStatus.Normal;
     }
 }
