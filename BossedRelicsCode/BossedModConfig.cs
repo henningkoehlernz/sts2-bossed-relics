@@ -32,6 +32,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool PrecariousShears { get; set; } = true;
    public static bool PreciseScissors { get; set; } = true;
    public static bool ScrollBoxes { get; set; } = true;
+   public static bool SignetRing { get; set; } = true;
    public static bool SilkenTress { get; set; } = true;
    public static bool SilverCrucible { get; set; } = true;
    public static bool Storybook { get; set; } = true;
