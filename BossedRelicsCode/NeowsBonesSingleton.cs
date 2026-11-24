@@ -23,7 +23,7 @@ public class NeowsBonesSingleton() : CustomSingletonModel(HookType.Combat)
         internal static void AfterGetExtraHoverTips(RelicModel __instance, ref IEnumerable<IHoverTip> __result)
         {
             if (__instance is NeowsBones && BossedModConfig.NeowsBones)
-                __result = [..__result, ..HoverTipFactory.FromPowerWithPowerHoverTips<DoomPower>()];
+                __result = [..__result, HoverTipFactory.FromPower<DoomPower>()];
         }
     }
 

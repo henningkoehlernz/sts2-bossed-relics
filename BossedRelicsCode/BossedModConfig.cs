@@ -9,6 +9,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool ArchaicTooth { get; set; } = true;
    public static bool CursedPearl { get; set; } = true;
    public static bool DowsingRod { get; set; } = true;
+   public static bool ElectricShrymp { get; set; } = true;
    public static bool EmptyCage { get; set; } = true;
    public static bool GlassEye { get; set; } = true;
    public static bool GoldenPearl { get; set; } = true;
