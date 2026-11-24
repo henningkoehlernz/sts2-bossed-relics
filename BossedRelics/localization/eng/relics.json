@@ -1,5 +1,6 @@
 {
   "ARCANE_SCROLL.bossed": "Obtain a random [gold]Rare Card[/gold] to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you play a [gold]Rare Card[/gold] each combat.",
+  "ARCHAIC_TOOTH.bossed": "[gold]Transform[/gold] {StarterCard.StringValue:cond:[gold]{StarterCard}[/gold] into [gold]{AncientCard}[/gold]|a starter card into an ancient version}. Gain {energyPrefix:energyIcons(1)} whenever you play an [gold]Ancient[/gold] card.",
   "CURSED_PEARL.bossed": "Receive [red]Greed[/red]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]3%[/blue].",
   "DOWSING_ROD.bossed": "Add [blue]1[/blue] [gold]Dowsing[/gold] to your [gold]Deck[/gold]. The first time you draw an [red]Unplayable Card[/red] each combat, draw a card.",
   "EMPTY_CAGE.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you shuffle your draw pile each turn.",
