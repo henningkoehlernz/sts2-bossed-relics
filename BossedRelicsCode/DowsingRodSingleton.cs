@@ -23,6 +23,7 @@ public class DowsingRodSingleton() : CustomSingletonModel(HookType.Combat)
             {
                 r.Flash();
                 r.Status = RelicStatus.Disabled;
+                await CardCmd.Exhaust(choiceContext, card);
                 await CardPileCmd.Draw(choiceContext, r.Owner);
             }
     }
