@@ -26,6 +26,7 @@
   "OLD_COIN.bossed": "Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you gain [gold]Gold[/gold], gain [blue]1[/blue] more.",
   "PAELS_GROWTH.bossed": "[gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. Whenever you [gold]Upgrade[/gold] a card in your deck, [gold]Upgrade[/gold] all duplicates.",
   "PAELS_HORN.bossed": "Add [blue]2[/blue] [gold]Relax[/gold] to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} whenever you play a card costing {energyPrefix:energyIcons(3)} or more.",
+  "PANDORAS_BOX.bossed": "[gold]Transform[/gold] ALL [blue]X[/blue] [gold]Strikes[/gold] and [gold]Defends[/gold]. At the start of turn [blue]X+1[/blue] and after, play the top card of your draw pile.",
   "PEAR.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "POMANDER.bossed": "[gold]Upgrade[/gold] a card. Whenever you add a Common card to your [gold]Deck[/gold], [gold]Upgrade[/gold] it.",
   "PRECARIOUS_SHEARS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
