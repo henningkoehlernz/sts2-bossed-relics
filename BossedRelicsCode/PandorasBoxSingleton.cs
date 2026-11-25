@@ -3,8 +3,9 @@ using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
-using MegaCrit.Sts2.Core.Entities.Creatures;
+using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
@@ -74,14 +75,12 @@ public class PandorasBoxSingleton() : CustomSingletonModel(HookType.Combat)
                 r.InvokeDisplayAmountChanged();
     }
 
-    public override async Task BeforeSideTurnStart(
-        PlayerChoiceContext choiceContext,
-        CombatSide side,
-        IReadOnlyList<Creature> participants,
-        ICombatState combatState)
+    public override async Task AfterAutoPrePlayPhaseEntered(PlayerChoiceContext choiceContext, Player player)
     {
-        if (!BossedModConfig.PandorasBox) return;
-        foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
+        if (!BossedModConfig.PandorasBox
+            || !LocalContext.IsMe(player))
+            return;
+        foreach (RelicModel r in player.Relics)
             if (r is PandorasBox)
             {
                 r.InvokeDisplayAmountChanged();
