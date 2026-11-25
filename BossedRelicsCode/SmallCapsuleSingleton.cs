@@ -1,26 +1,29 @@
 using BaseLib.Abstracts;
-using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Entities.Cards;
+using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
-using MegaCrit.Sts2.Core.Rooms;
+using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BossedRelics.BossedRelicsCode;
 
 public class SmallCapsuleSingleton() : CustomSingletonModel(HookType.Combat)
 {
-    public override async Task AfterCombatVictory(CombatRoom room)
+    public override Decimal ModifyDamageAdditive(
+        Creature? target,
+        Decimal amount,
+        ValueProp props,
+        Creature? dealer,
+        CardModel? cardSource,
+        CardPlay? cardPlay)
     {
-        if (!BossedModConfig.SmallCapsule)
-            return;
         Player? player = Util.GetPlayer();
-        if (player == null || player.Creature.IsDead)
-            return;
-        foreach (RelicModel r in player.Relics)
-            if (r is SmallCapsule && player.Creature.CurrentHp < player.Relics.Count)
-            {
-                r.Flash();
-                await CreatureCmd.Heal(player.Creature, 1);
-            }
+        if (!BossedModConfig.SmallCapsule
+            || player is null
+            || target != player.Creature
+            || player.Creature.CurrentHp >= player.Relics.Count)
+            return 0;
+        return -player.Relics.Count(r => r is SmallCapsule);
     }
 }
