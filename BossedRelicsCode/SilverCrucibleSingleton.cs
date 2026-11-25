@@ -1,4 +1,5 @@
 using BaseLib.Abstracts;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
@@ -9,6 +10,20 @@ namespace BossedRelics.BossedRelicsCode;
 
 public class SilverCrucibleSingleton() : CustomSingletonModel(HookType.Combat)
 {
+    private static Decimal GetModifier(CardModel? cardSource)
+    {
+        if (!BossedModConfig.SilverCrucible
+            || cardSource == null
+            || !cardSource.IsUpgraded
+            || !LocalContext.IsMe(cardSource.Owner))
+            return 0;
+        int total = 0;
+        foreach (RelicModel r in cardSource.Owner.Relics)
+            if (r is SilverCrucible)
+                total++;
+        return total;
+    }
+
     public override Decimal ModifyDamageAdditive(
         Creature? target,
         Decimal amount,
@@ -17,18 +32,7 @@ public class SilverCrucibleSingleton() : CustomSingletonModel(HookType.Combat)
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (!BossedModConfig.SilverCrucible
-            || !props.IsPoweredAttack()
-            || cardSource == null
-            || !cardSource.IsUpgraded
-            || dealer?.Player is null
-            || dealer != Util.GetPlayer()?.Creature)
-            return 0;
-        int total = 0;
-        foreach (RelicModel r in dealer.Player.Relics)
-            if (r is SilverCrucible)
-                total++;
-        return total;
+        return props.IsPoweredAttack() ? GetModifier(cardSource) : 0;
     }
 
     public override Decimal ModifyBlockAdditive(
@@ -38,16 +42,6 @@ public class SilverCrucibleSingleton() : CustomSingletonModel(HookType.Combat)
         CardModel? cardSource,
         CardPlay? cardPlay)
     {
-        if (!BossedModConfig.SilverCrucible
-            || !props.IsPoweredCardOrMonsterMoveBlock()
-            || cardSource == null
-            || !cardSource.IsUpgraded
-            || target != Util.GetPlayer()?.Creature)
-            return 0;
-        int total = 0;
-        foreach (RelicModel r in target.Player?.Relics ?? [])
-            if (r is SilverCrucible)
-                total++;
-        return total;
+        return props.IsPoweredCardOrMonsterMoveBlock() ? GetModifier(cardSource) : 0;
     }
 }
