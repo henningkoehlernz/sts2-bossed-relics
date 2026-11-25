@@ -21,9 +21,14 @@ public class ArcaneScrollSingleton() : CustomSingletonModel(HookType.Combat)
         foreach (RelicModel r in cardPlay.Player.Relics)
             if (r is ArcaneScroll && r.Status != RelicStatus.Disabled)
             {
-                r.Flash();
-                await PlayerCmd.GainEnergy(1, r.Owner);
-                r.Status = RelicStatus.Disabled;
+                if (r.Status == RelicStatus.Active)
+                {
+                    r.Flash();
+                    await PlayerCmd.GainEnergy(1, r.Owner);
+                    r.Status = RelicStatus.Disabled;
+                }
+                else
+                    r.Status = RelicStatus.Active;
             }
     }
 
