@@ -19,8 +19,7 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
     {
         if (!BossedModConfig.NeowsTalisman
             || !props.IsPoweredAttack()
-            || cardSource == null
-            || !cardSource.IsBasicStrikeOrDefend
+            || cardSource?.Rarity != CardRarity.Basic
             || !cardSource.IsUpgraded
             || dealer?.Player is null
             || dealer != Util.GetPlayer()?.Creature)
@@ -41,8 +40,7 @@ public class NeowsTalismanSingleton() : CustomSingletonModel(HookType.Combat)
     {
         if (!BossedModConfig.NeowsTalisman
             || !props.IsPoweredCardOrMonsterMoveBlock()
-            || cardSource == null
-            || !cardSource.IsBasicStrikeOrDefend
+            || cardSource?.Rarity != CardRarity.Basic
             || !cardSource.IsUpgraded
             || target != Util.GetPlayer()?.Creature)
             return 0;
