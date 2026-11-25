@@ -10,16 +10,17 @@ namespace BossedRelics.BossedRelicsCode;
 
 public class PaelsHornSingleton() : CustomSingletonModel(HookType.Combat)
 {
-    public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
+    public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
         if (!BossedModConfig.PaelsHorn
-            || cardPlay.Resources.EnergySpent < 3
-            || !LocalContext.IsMe(cardPlay.Player))
+            || card.Rarity != CardRarity.Ancient
+            || !LocalContext.IsMe(card.Owner))
             return;
-        foreach (RelicModel r in cardPlay.Player.Relics)
+        foreach (RelicModel r in card.Owner.Relics)
             if (r is PaelsHorn)
             {
                 r.Flash();
+                await CardPileCmd.Draw(choiceContext, r.Owner);
                 await PlayerCmd.GainEnergy(1, r.Owner);
             }
     }
