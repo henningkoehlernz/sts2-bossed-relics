@@ -57,9 +57,7 @@ public class GoldenCompassSingleton() : CustomSingletonModel(HookType.Run)
         int currentCol = visitedMapCoords[^1].col;
         int crossedCol = visitedMapCoords[^2].col;
         int earlierCol = visitedMapCoords[^3].col;
-        bool straight = currentCol < crossedCol == crossedCol < earlierCol
-                        && currentCol > crossedCol == crossedCol > earlierCol;
-        if (!straight)
+        if (currentCol - crossedCol != crossedCol - earlierCol)
             return;
         foreach (RelicModel r in player.Relics)
             if (r is GoldenCompass relic)
