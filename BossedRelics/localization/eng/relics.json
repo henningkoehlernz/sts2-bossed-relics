@@ -46,6 +46,7 @@
   "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. Once per floor when you would lose Max HP, gain an equal amount instead.",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "TINY_MAILBOX.bossed": "Whenever you [gold]Rest[/gold], procure [blue]2[/blue] random [gold]Potions[/gold]. When you discard a [gold]Potion[/gold], heal [green]5[/green] HP.",
+  "TOUCH_OF_OROBAS.bossed": "Replace {StarterRelic.StringValue:cond:[gold]{StarterRelic}[/gold] with [gold]{UpgradedRelic}[/gold]|your starter [gold]Relic[/gold] with an [gold]Ancient[/gold] version}. Card rewards now contain an extra option from another color.",
   "WAR_PAINT.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Skill|Skills}. When you remove an [gold]Upgraded[/gold] skill from your deck, [gold]Upgrade[/gold] another one.",
   "WHETSTONE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Attack|Attacks}. When you remove an [gold]Upgraded[/gold] attack from your deck, [gold]Upgrade[/gold] another one.",
   "WINGED_BOOTS.bossed": "You may ignore paths when choosing the next rooms to travel to [blue]{Rooms}[/blue] times. Regains a charge when you enter a [gold]Rest Site[/gold].",
