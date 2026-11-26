@@ -46,6 +46,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool SmallCapsule { get; set; } = true;
    public static bool Storybook { get; set; } = true;
    public static bool Strawberry { get; set; } = true;
+   public static bool TinyMailbox { get; set; } = true;
    public static bool WarPaint { get; set; } = true;
    public static bool Whetstone { get; set; } = true;
    public static bool WingedBoots { get; set; } = true;

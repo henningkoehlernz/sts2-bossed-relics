@@ -43,6 +43,7 @@
   "SMALL_CAPSULE.bossed": "Obtain a random [gold]Relic[/gold]. While you have fewer HP than relics, reduce all damage taken by [blue]1[/blue].",
   "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. Once per floor when you would lose Max HP, gain an equal amount instead.",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "TINY_MAILBOX.bossed": "Whenever you [gold]Rest[/gold], procure [blue]2[/blue] random [gold]Potions[/gold]. When you discard a [gold]Potion[/gold], heal [green]5[/green] HP.",
   "WAR_PAINT.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Skill|Skills}. When you remove an [gold]Upgraded[/gold] skill from your deck, [gold]Upgrade[/gold] another one.",
   "WHETSTONE.bossed": "[gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:Attack|Attacks}. When you remove an [gold]Upgraded[/gold] attack from your deck, [gold]Upgrade[/gold] another one.",
   "WINGED_BOOTS.bossed": "You may ignore paths when choosing the next rooms to travel to [blue]{Rooms}[/blue] times. Regains a charge when you enter a [gold]Rest Site[/gold].",
