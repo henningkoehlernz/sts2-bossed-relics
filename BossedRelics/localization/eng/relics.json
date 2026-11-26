@@ -35,6 +35,7 @@
   "PRECISE_SCISSORS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal cost increases are reduced by [blue]80%[/blue].",
   "RUNIC_PYRAMID.bossed": "At the end of your turn, you no longer discard your [gold]Hand[/gold], and [gold]Exhaust[/gold] the left-most [red]Status[/red] card.",
   "SAND_CASTLE.bossed": "Upon pickup, [gold]Upgrade[/gold] [blue]{Cards}[/blue] random {Cards:plural:card|cards}. When you play [blue]{Cards}[/blue] [gold]Upgraded[/gold] cards in the same turn, gain [blue]{Cards}[/blue] block.",
+  "SEA_GLASS.bossed": "See [blue]{Cards}[/blue] cards from {Character.StringValue:cond:[gold]{}[/gold]|another character}. Choose any number of them to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} whenever you play cards of [blue]3[/blue] different colors in the same turn.",
   "SCROLL_BOXES.bossed": "Choose [blue]1[/blue] of [blue]2[/blue] packs of cards to add to your [gold]Deck[/gold]. Card prices are reduced by [blue]50%[/blue].",
   "SIGNET_RING.bossed": "Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. While you have at least [blue]{Gold}[/blue] [gold]Gold[/gold], reduce all damage taken by [blue]1[/blue].",
   "SILKEN_TRESS.bossed": "[red]Lose[/red] all Gold. [gold]Enchant[/gold] all cards in your first card reward with [purple]Glam[/purple]. At the end of your turn, [gold]Enchant[/gold] a random card with [purple]Glam[/purple].",

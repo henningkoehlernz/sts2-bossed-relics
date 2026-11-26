@@ -40,6 +40,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool PreciseScissors { get; set; } = true;
    public static bool RunicPyramid { get; set; } = true;
    public static bool SandCastle { get; set; } = true;
+   public static bool SeaGlass { get; set; } = true;
    public static bool ScrollBoxes { get; set; } = true;
    public static bool SignetRing { get; set; } = true;
    public static bool SilkenTress { get; set; } = true;
