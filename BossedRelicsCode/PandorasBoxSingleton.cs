@@ -39,7 +39,7 @@ public class PandorasBoxSingleton() : CustomSingletonModel(HookType.Combat)
         [HarmonyPatch(nameof(RelicModel.DisplayAmount), MethodType.Getter)]
         internal static bool BeforeGetDisplayAmount(RelicModel __instance, ref int __result)
         {
-            if (__instance is PandorasBox relic)
+            if (__instance is PandorasBox relic && BossedModConfig.PandorasBox)
             {
                 // turn counting starts at 1
                 if (CombatManager.Instance.IsInProgress)
