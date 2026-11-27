@@ -30,7 +30,11 @@ public class GoldenCompassSingleton : CustomSingletonModel
         int currentCol = visitedMapCoords[^1].col;
         int crossedCol = visitedMapCoords[^2].col;
         int earlierCol = visitedMapCoords[^3].col;
-        if (currentCol - crossedCol != crossedCol - earlierCol)
+        // boss rooms are big and mess up "exactly straight" checks, so we allow some flexibility here
+        bool straight = currentCol < crossedCol == crossedCol < earlierCol
+                        && currentCol > crossedCol == crossedCol > earlierCol;
+        MainFile.Logger.Info($"Golden Compass: {earlierCol} -> {crossedCol} -> {currentCol} ({(straight ? "" : "not ")}straight enough)");
+        if (!straight)
             return;
         foreach (RelicModel r in player.Relics)
             if (r is GoldenCompass relic)
