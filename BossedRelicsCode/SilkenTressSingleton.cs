@@ -13,18 +13,16 @@ public class SilkenTressSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (!BossedModConfig.SilkenTress) return;
-        foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is SilkenTress)
+        foreach (SilkenTress r in Util.GetBossedRelics<SilkenTress>(side, participants))
+        {
+            Glam glam = ModelDb.Enchantment<Glam>();
+            List<CardModel> choices = Util.CombatPile(r.Owner).Where(glam.CanEnchant).ToList();
+            if (choices.Count > 0)
             {
-                Glam glam = ModelDb.Enchantment<Glam>();
-                List<CardModel> choices = Util.CombatPile(r.Owner).Where(glam.CanEnchant).ToList();
-                if (choices.Count > 0)
-                {
-                    r.Flash();
-                    CardModel pick = choices[r.Owner.RunState.Rng.CombatCardSelection.NextInt(choices.Count)];
-                    CardCmd.Enchant<Glam>(pick, 1);
-                }
+                r.Flash();
+                CardModel pick = choices[r.Owner.RunState.Rng.CombatCardSelection.NextInt(choices.Count)];
+                CardCmd.Enchant<Glam>(pick, 1);
             }
+        }
     }
 }

@@ -13,16 +13,14 @@ public class RunicPyramidSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task BeforeSideTurnEnd(PlayerChoiceContext choiceContext, CombatSide side, IEnumerable<Creature> participants)
     {
-        if (!BossedModConfig.RunicPyramid) return;
-        foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is RunicPyramid)
+        foreach (RunicPyramid r in Util.GetBossedRelics<RunicPyramid>(side, participants))
+        {
+            CardModel? leftmostStatus = PileType.Hand.GetPile(r.Owner).Cards.FirstOrDefault(c => c.Type == CardType.Status);
+            if (leftmostStatus != null)
             {
-                CardModel? leftmostStatus = PileType.Hand.GetPile(r.Owner).Cards.FirstOrDefault(c => c.Type == CardType.Status);
-                if (leftmostStatus != null)
-                {
-                    r.Flash();
-                    await CardCmd.Exhaust(choiceContext, leftmostStatus);
-                }
+                r.Flash();
+                await CardCmd.Exhaust(choiceContext, leftmostStatus);
             }
+        }
     }
 }

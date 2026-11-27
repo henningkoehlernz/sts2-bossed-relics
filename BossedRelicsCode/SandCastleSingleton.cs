@@ -4,7 +4,6 @@ using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.ValueProps;
@@ -26,10 +25,8 @@ public class SandCastleSingleton : CustomSingletonModel
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!BossedModConfig.SandCastle) return;
-        foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is SandCastle relic)
-                RelicCounter.Set(relic, 0);
+        foreach (SandCastle r in Util.GetBossedRelics<SandCastle>(side, participants))
+            RelicCounter.Set(r, 0);
     }
 
     public override async Task AfterCombatEnd(CombatRoom room)

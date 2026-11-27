@@ -5,7 +5,6 @@ using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 
@@ -19,10 +18,8 @@ public class EmptyCageSingleton() : CustomSingletonModel(HookType.Combat)
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!BossedModConfig.EmptyCage) return;
-        foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is EmptyCage)
-                r.Status = RelicStatus.Normal;
+        foreach (EmptyCage r in Util.GetBossedRelics<EmptyCage>(side, participants))
+            r.Status = RelicStatus.Normal;
     }
 
     public override async Task AfterCombatEnd(CombatRoom room)

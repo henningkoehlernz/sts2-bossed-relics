@@ -51,12 +51,11 @@ public class SeaGlassSingleton() : CustomSingletonModel(HookType.Combat)
         ICombatState combatState)
     {
         if (!BossedModConfig.SeaGlass) return;
-        foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
-            if (r is SeaGlass relic)
-            {
-                ColorsPlayed[relic]!.Clear();
-                r.InvokeDisplayAmountChanged();
-            }
+        foreach (SeaGlass r in Util.GetBossedRelics<SeaGlass>(side, participants))
+        {
+            ColorsPlayed[r]!.Clear();
+            r.InvokeDisplayAmountChanged();
+        }
     }
 
     public override async Task AfterCombatEnd(CombatRoom room)

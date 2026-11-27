@@ -32,15 +32,12 @@ public static class Util
         return GetPlayer(GetRun());
     }
 
-    // get local player if it's their turn
-    public static Player? TurnPlayer(CombatSide side, IEnumerable<Creature> participants)
+    public static IEnumerable<T> GetBossedRelics<T>(CombatSide side, IEnumerable<Creature> participants) where T : RelicModel
     {
-        if (side != CombatSide.Player)
-            return null;
-        Player? player = GetPlayer();
-        if (player == null || !participants.Contains(player.Creature))
-            return null;
-        return player;
+        if (side != CombatSide.Player || !BossedModConfig.IsBossed<T>())
+            return [];
+        Player? player = participants.Select(c => c.Player).Where(LocalContext.IsMe).FirstOrDefault();
+        return player?.Relics.OfType<T>() ?? [];
     }
 
     public static IEnumerable<T> GetBossedRelics<T>(Player player) where T : RelicModel
