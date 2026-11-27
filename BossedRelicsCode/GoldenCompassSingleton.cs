@@ -1,6 +1,4 @@
 using BaseLib.Abstracts;
-using BaseLib.Utils;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Map;
@@ -11,36 +9,11 @@ using MegaCrit.Sts2.Core.Runs;
 
 namespace BossedRelics.BossedRelicsCode;
 
-public class GoldenCompassSingleton() : CustomSingletonModel(HookType.Run)
+public class GoldenCompassSingleton : CustomSingletonModel
 {
-    public static readonly SavedSpireField<GoldenCompass, int> Gold = new(() => 13, MainFile.ModId + ".Gold");
-
-    [HarmonyPatch(typeof(RelicModel))]
-    static class CounterPatch
+    public GoldenCompassSingleton() : base(HookType.Run)
     {
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(RelicModel.DisplayAmount), MethodType.Getter)]
-        internal static bool BeforeGetDisplayAmount(RelicModel __instance, ref int __result)
-        {
-            if (__instance is GoldenCompass relic && BossedModConfig.GoldenCompass)
-            {
-                __result = Gold[relic];
-                return false;
-            }
-            return true;
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(RelicModel.ShowCounter), MethodType.Getter)]
-        internal static bool BeforeGetShowCounter(RelicModel __instance, ref bool __result)
-        {
-            if (__instance is GoldenCompass && BossedModConfig.GoldenCompass)
-            {
-                __result = true;
-                return false;
-            }
-            return true;
-        }
+        RelicCounter.Add<GoldenCompass>(13);
     }
 
     public override async Task AfterRoomEntered(AbstractRoom room)
@@ -63,8 +36,9 @@ public class GoldenCompassSingleton() : CustomSingletonModel(HookType.Run)
             if (r is GoldenCompass relic)
             {
                 r.Flash();
-                await PlayerCmd.GainGold(Gold[relic]++, player);
-                r.InvokeDisplayAmountChanged();
+                int goldGain = RelicCounter.Get(relic);
+                await PlayerCmd.GainGold(goldGain, player);
+                RelicCounter.Set(relic, goldGain + 1);
             }
     }
 }
