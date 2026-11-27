@@ -13,7 +13,7 @@ public class GoldenCompassSingleton : CustomSingletonModel
 {
     public GoldenCompassSingleton() : base(HookType.Run)
     {
-        RelicCounter.Add<GoldenCompass>(13);
+        RelicCounter.Create<GoldenCompass>(13);
     }
 
     public override async Task AfterRoomEntered(AbstractRoom room)

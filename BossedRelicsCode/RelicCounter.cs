@@ -4,7 +4,7 @@ using MegaCrit.Sts2.Core.Models;
 
 namespace BossedRelics.BossedRelicsCode;
 
-using Input = (RelicModel relic, int counter);
+using Input = (RelicModel Relic, int Counter);
 
 // utility class for counter tracking on relics
 public static class RelicCounter
@@ -45,7 +45,7 @@ public static class RelicCounter
         }
     }
 
-    public static void Add<T>(Predicate<Input> showCounter, Func<Input, int> displayAmount, int defaultVal = 0) where T : RelicModel
+    public static void Create<T>(Predicate<Input> showCounter, Func<Input, int> displayAmount, int defaultVal = 0) where T : RelicModel
     {
         var cp = new CounterProperties
         {
@@ -56,12 +56,12 @@ public static class RelicCounter
         CounterPropertiesMap.Add(typeof(T), cp);
     }
 
-    public static void Add<T>(int defaultVal = 0) where T : RelicModel
+    public static void Create<T>(int defaultVal = 0) where T : RelicModel
     {
         var cp = new CounterProperties
         {
             ShowCounter = rc => true,
-            DisplayAmount = rc => rc.counter,
+            DisplayAmount = rc => rc.Counter,
             Counter = new(() => defaultVal, MainFile.ModId + ".Counter")
         };
         CounterPropertiesMap.Add(typeof(T), cp);
@@ -79,6 +79,17 @@ public static class RelicCounter
         if (CounterPropertiesMap.TryGetValue(r.GetType(), out var cp))
         {
             cp.Counter[r] = value;
+            r.InvokeDisplayAmountChanged();
+        }
+        else
+            throw new KeyNotFoundException($"Relic counter for {r.GetType()} not found");
+    }
+
+    public static void Add(RelicModel r, int value)
+    {
+        if (CounterPropertiesMap.TryGetValue(r.GetType(), out var cp))
+        {
+            cp.Counter[r] += value;
             r.InvokeDisplayAmountChanged();
         }
         else

@@ -14,36 +14,13 @@ using MegaCrit.Sts2.Core.ValueProps;
 
 namespace BossedRelics.BossedRelicsCode;
 
-public class SandCastleSingleton() : CustomSingletonModel(HookType.Combat)
+public class SandCastleSingleton : CustomSingletonModel
 {
-    public static readonly SpireField<SandCastle, int> Played = new(() => 0);
-
-    [HarmonyPatch(typeof(RelicModel))]
-    static class CounterPatch
+    public SandCastleSingleton() : base(HookType.Combat)
     {
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(RelicModel.DisplayAmount), MethodType.Getter)]
-        internal static bool BeforeGetDisplayAmount(RelicModel __instance, ref int __result)
-        {
-            if (__instance is SandCastle relic && BossedModConfig.SandCastle)
-            {
-                __result = Played[relic];
-                return false;
-            }
-            return true;
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(RelicModel.ShowCounter), MethodType.Getter)]
-        internal static bool BeforeGetShowCounter(RelicModel __instance, ref bool __result)
-        {
-            if (__instance is SandCastle && BossedModConfig.SandCastle)
-            {
-                __result = CombatManager.Instance.IsInProgress;
-                return false;
-            }
-            return true;
-        }
+        RelicCounter.Create<SandCastle>(
+            rc => CombatManager.Instance.IsInProgress,
+            rc => rc.Counter);
     }
 
     public override async Task BeforeSideTurnStart(
@@ -55,10 +32,7 @@ public class SandCastleSingleton() : CustomSingletonModel(HookType.Combat)
         if (!BossedModConfig.SandCastle) return;
         foreach (RelicModel r in Util.TurnPlayer(side, participants)?.Relics ?? [])
             if (r is SandCastle relic)
-            {
-                Played[relic] = 0;
-                r.InvokeDisplayAmountChanged();
-            }
+                RelicCounter.Set(relic, 0);
     }
 
     public override async Task AfterCombatEnd(CombatRoom room)
@@ -79,7 +53,9 @@ public class SandCastleSingleton() : CustomSingletonModel(HookType.Combat)
             if (r is SandCastle relic)
             {
                 int threshold = r.DynamicVars.Cards.IntValue;
-                if (++Played[relic] == threshold)
+                int played = RelicCounter.Get(relic) + 1;
+                RelicCounter.Set(relic, played);
+                if (played == threshold)
                 {
                     r.Flash();
                     await CreatureCmd.GainBlock(r.Owner.Creature, threshold, ValueProp.Unpowered, null);

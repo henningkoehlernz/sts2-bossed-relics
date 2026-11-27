@@ -1,5 +1,4 @@
 using BaseLib.Abstracts;
-using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
@@ -10,50 +9,22 @@ using MegaCrit.Sts2.Core.Rooms;
 
 namespace BossedRelics.BossedRelicsCode;
 
-public class LizardTailSingleton() : CustomSingletonModel(HookType.Run)
+public class LizardTailSingleton : CustomSingletonModel
 {
-    // new persistent field to track relic charges, displayed as counter
-    public static readonly SavedSpireField<LizardTail, int> CountDown = new(() => 0, MainFile.ModId + ".CountDown");
+    public LizardTailSingleton() : base(HookType.Run)
+    {
+        RelicCounter.Create<LizardTail>(rc => rc.Counter > 0, rc => rc.Counter);
+    }
 
     private static void ModifyCountdown(LizardTail relic, int amount)
     {
-        CountDown[relic] = Math.Max(0, CountDown[relic] + amount);
-        if (CountDown[relic] <= 0)
+        int newVal = Math.Max(0, RelicCounter.Get(relic) + amount);
+        if (newVal <= 0)
         {
             relic.WasUsed = false;
             relic.Status = RelicStatus.Normal;
         }
-        relic.InvokeDisplayAmountChanged();
-    }
-
-    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.DisplayAmount), MethodType.Getter)]
-    static class DisplayAmountPatch
-    {
-        [HarmonyPrefix]
-        internal static bool BeforeGetDisplayAmount(RelicModel __instance, ref int __result)
-        {
-            if (__instance is LizardTail relic)
-            {
-                __result = CountDown[relic];
-                return false;
-            }
-            return true;
-        }
-    }
-
-    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.ShowCounter), MethodType.Getter)]
-    static class ShowCounterPatch
-    {
-        [HarmonyPrefix]
-        internal static bool BeforeGetShowCounter(RelicModel __instance, ref bool __result)
-        {
-            if (__instance is LizardTail relic && BossedModConfig.LizardTail)
-            {
-                __result = CountDown[relic] > 0;
-                return false;
-            }
-            return true;
-        }
+        RelicCounter.Set(relic, newVal);
     }
 
     public override async Task AfterRoomEntered(AbstractRoom room)

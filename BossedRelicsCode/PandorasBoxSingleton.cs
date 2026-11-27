@@ -13,9 +13,26 @@ using MegaCrit.Sts2.Core.Rooms;
 
 namespace BossedRelics.BossedRelicsCode;
 
-public class PandorasBoxSingleton() : CustomSingletonModel(HookType.Combat)
+public class PandorasBoxSingleton : CustomSingletonModel
 {
-    public static readonly SavedSpireField<PandorasBox, int> Transformed = new(() => 8, MainFile.ModId + ".Transformed");
+    public PandorasBoxSingleton() : base(HookType.Combat)
+    {
+        RelicCounter.Create<PandorasBox>(
+            rc => true,
+            rc => DisplayAmount(rc.Relic, rc.Counter),
+            8);
+    }
+
+    private static int DisplayAmount(RelicModel relic, int counter)
+    {
+        // turn counting starts at 1
+        if (CombatManager.Instance.IsInProgress)
+        {
+            int turnNumber = relic.Owner.PlayerCombatState?.TurnNumber ?? 1;
+                return Math.Max(0, counter + 1 - turnNumber);
+        }
+        return counter;
+    }
 
     [HarmonyPatch(typeof(PandorasBox))]
     internal static class PandorasBoxPatch
@@ -25,44 +42,7 @@ public class PandorasBoxSingleton() : CustomSingletonModel(HookType.Combat)
         public static bool BeforeAfterObtained(PandorasBox __instance)
         {
             // Set this even if relic is disabled, in case it's enabled later
-            Transformed.Set(__instance, __instance.Owner.Deck.Cards.Count(c => c.IsBasicStrikeOrDefend));
-            if (BossedModConfig.PandorasBox)
-                __instance.InvokeDisplayAmountChanged();
-            return true;
-        }
-    }
-
-    [HarmonyPatch(typeof(RelicModel))]
-    static class CounterPatch
-    {
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(RelicModel.DisplayAmount), MethodType.Getter)]
-        internal static bool BeforeGetDisplayAmount(RelicModel __instance, ref int __result)
-        {
-            if (__instance is PandorasBox relic && BossedModConfig.PandorasBox)
-            {
-                // turn counting starts at 1
-                if (CombatManager.Instance.IsInProgress)
-                {
-                    int turnNumber = relic.Owner.PlayerCombatState?.TurnNumber ?? 1;
-                    __result = Math.Max(0, Transformed[relic] + 1 - turnNumber);
-                }
-                else
-                    __result = Transformed[relic];
-                return false;
-            }
-            return true;
-        }
-
-        [HarmonyPrefix]
-        [HarmonyPatch(nameof(RelicModel.ShowCounter), MethodType.Getter)]
-        internal static bool BeforeGetShowCounter(RelicModel __instance, ref bool __result)
-        {
-            if (__instance is PandorasBox && BossedModConfig.PandorasBox)
-            {
-                __result = true;
-                return false;
-            }
+            RelicCounter.Set(__instance, __instance.Owner.Deck.Cards.Count(c => c.IsBasicStrikeOrDefend));
             return true;
         }
     }
