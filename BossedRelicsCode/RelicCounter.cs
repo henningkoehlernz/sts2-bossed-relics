@@ -45,13 +45,18 @@ public static class RelicCounter
         }
     }
 
+    private static string Name<T>() where T : RelicModel
+    {
+        return MainFile.ModId + "." + typeof(T).Name + ".Counter";
+    }
+
     public static void Create<T>(Predicate<Input> showCounter, Func<Input, int> displayAmount, int defaultVal = 0) where T : RelicModel
     {
         var cp = new CounterProperties
         {
             ShowCounter = showCounter,
             DisplayAmount = displayAmount,
-            Counter = new(() => defaultVal, MainFile.ModId + ".Counter")
+            Counter = new(() => defaultVal, Name<T>())
         };
         CounterPropertiesMap.Add(typeof(T), cp);
     }
@@ -62,7 +67,7 @@ public static class RelicCounter
         {
             ShowCounter = rc => true,
             DisplayAmount = rc => rc.Counter,
-            Counter = new(() => defaultVal, MainFile.ModId + ".Counter")
+            Counter = new(() => defaultVal, Name<T>())
         };
         CounterPropertiesMap.Add(typeof(T), cp);
     }
