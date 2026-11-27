@@ -9,13 +9,10 @@ public class TinyMailboxSingleton() : CustomSingletonModel(HookType.Run)
 {
     public override async Task AfterPotionDiscarded(PotionModel potion)
     {
-        if (!BossedModConfig.TinyMailbox)
-            return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is TinyMailbox)
-            {
-                r.Flash();
-                await CreatureCmd.Heal(r.Owner.Creature, 5);
-            }
+        foreach (RelicModel r in Util.GetBossedRelics<TinyMailbox>())
+        {
+            r.Flash();
+            await CreatureCmd.Heal(r.Owner.Creature, 5);
+        }
     }
 }

@@ -15,11 +15,10 @@ public class LavaRockSingleton() : CustomSingletonModel(HookType.Combat)
         if (!BossedModConfig.LavaRock
             || room.RoomType != RoomType.Boss)
             return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is LavaRock)
-            {
-                r.Flash();
-                await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), r.Owner.Creature, 1, r.Owner.Creature, null);
-            }
+        foreach (RelicModel r in Util.GetRelics<LavaRock>())
+        {
+            r.Flash();
+            await PowerCmd.Apply<StrengthPower>(new ThrowingPlayerChoiceContext(), r.Owner.Creature, 1, r.Owner.Creature, null);
+        }
     }
 }

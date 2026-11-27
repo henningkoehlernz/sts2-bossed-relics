@@ -20,8 +20,7 @@ public class NewLeafSingleton : CustomSingletonModel
             || card.Rarity != CardRarity.Basic
             || !LocalContext.IsMe(card.Owner))
             return;
-        NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
-        if (relic != null)
+        foreach (RelicModel relic in card.Owner.Relics.Where(r => r is NewLeaf))
             RelicCounter.Add(relic, 1);
     }
 
@@ -29,19 +28,18 @@ public class NewLeafSingleton : CustomSingletonModel
     {
         if (BossedModConfig.NewLeaf && LocalContext.IsMe(card.Owner))
         {
-            NewLeaf? relic = card.Owner.GetRelic<NewLeaf>();
-            if (relic != null
-                && RelicCounter.Get(relic) > 0
-                && card.IsUpgradable
-                && card.CurrentUpgradeLevel < 1)
-            {
-                relic.Flash();
-                RelicCounter.Add(relic, -1);
-                MainFile.Logger.Info("New Leaf upgraded " + card.Id);
-                newCard = relic.Owner.RunState.CloneCard(card);
-                CardCmd.Upgrade(newCard);
-                return true;
-            }
+            foreach (RelicModel relic in card.Owner.Relics.Where(r => r is NewLeaf))
+                if (RelicCounter.Get(relic) > 0
+                    && card.IsUpgradable
+                    && card.CurrentUpgradeLevel < 1)
+                {
+                    relic.Flash();
+                    RelicCounter.Add(relic, -1);
+                    MainFile.Logger.Info("New Leaf upgraded " + card.Id);
+                    newCard = relic.Owner.RunState.CloneCard(card);
+                    CardCmd.Upgrade(newCard);
+                    return true;
+                }
         }
         newCard = null;
         return false;

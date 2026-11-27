@@ -62,10 +62,8 @@ public class SeaGlassSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        if (!BossedModConfig.SeaGlass) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is SeaGlass)
-                r.InvokeDisplayAmountChanged();
+        foreach (RelicModel r in Util.GetBossedRelics<SeaGlass>())
+            r.InvokeDisplayAmountChanged();
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)

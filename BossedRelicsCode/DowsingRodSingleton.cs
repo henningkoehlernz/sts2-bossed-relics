@@ -30,9 +30,7 @@ public class DowsingRodSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        if (!BossedModConfig.DowsingRod) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is DowsingRod)
-                r.Status = RelicStatus.Normal;
+        foreach (RelicModel r in Util.GetBossedRelics<DowsingRod>())
+            r.Status = RelicStatus.Normal;
     }
 }

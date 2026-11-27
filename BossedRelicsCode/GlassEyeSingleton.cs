@@ -35,17 +35,13 @@ public class GlassEyeSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        if (!BossedModConfig.GlassEye) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is GlassEye)
-                r.Status = RelicStatus.Normal;
+        foreach (RelicModel r in Util.GetBossedRelics<GlassEye>())
+            r.Status = RelicStatus.Normal;
     }
 
     public override async Task BeforeCombatStart()
     {
-        if (!BossedModConfig.GlassEye) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is GlassEye)
-                r.Status = RelicStatus.Disabled;
+        foreach (RelicModel r in Util.GetBossedRelics<GlassEye>())
+            r.Status = RelicStatus.Disabled;
     }
 }

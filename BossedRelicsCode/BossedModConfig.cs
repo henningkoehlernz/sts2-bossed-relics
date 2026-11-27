@@ -57,12 +57,21 @@ internal class BossedModConfig : SimpleModConfig
    public static bool WingedBoots { get; set; } = true;
    public static bool YummyCookie { get; set; } = true;
 
-   public static bool IsBossed(RelicModel relic, bool shouldExist = true)
+   private static bool IsBossed(string relicName, bool shouldExist)
    {
-      string relicName = relic.GetType().Name;
       bool? result = typeof(BossedModConfig).GetProperty(relicName)?.GetValue(null) as bool?;
       if (shouldExist && result == null)
          MainFile.Logger.Warn("No config property for " + relicName);
       return result.GetValueOrDefault(false);
+   }
+
+   public static bool IsBossed<T>(bool shouldExist = true) where T : RelicModel
+   {
+      return IsBossed(typeof(T).Name, shouldExist);
+   }
+
+   public static bool IsBossed(RelicModel relic, bool shouldExist = true)
+   {
+      return IsBossed(relic.GetType().Name, shouldExist);
    }
 }

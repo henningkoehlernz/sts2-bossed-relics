@@ -34,9 +34,7 @@ public class KaleidoscopeSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom combatRoom)
     {
-        if (!BossedModConfig.Kaleidoscope) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is Kaleidoscope)
-                r.Status = RelicStatus.Normal;
+        foreach (RelicModel r in Util.GetBossedRelics<Kaleidoscope>())
+            r.Status = RelicStatus.Normal;
     }
 }

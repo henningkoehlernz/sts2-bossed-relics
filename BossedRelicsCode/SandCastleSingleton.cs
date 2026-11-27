@@ -37,10 +37,8 @@ public class SandCastleSingleton : CustomSingletonModel
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        if (!BossedModConfig.SandCastle) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is SandCastle)
-                r.InvokeDisplayAmountChanged();
+        foreach (RelicModel r in Util.GetBossedRelics<SandCastle>())
+            r.InvokeDisplayAmountChanged();
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)

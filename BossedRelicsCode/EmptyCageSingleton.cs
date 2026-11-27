@@ -27,17 +27,14 @@ public class EmptyCageSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        if (!BossedModConfig.EmptyCage) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is EmptyCage)
-                r.Status = RelicStatus.Normal;
+        foreach (RelicModel r in Util.GetBossedRelics<EmptyCage>())
+            r.Status = RelicStatus.Normal;
     }
 
     public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler)
     {
-        if (!BossedModConfig.EmptyCage) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is EmptyCage && r.Status != RelicStatus.Disabled)
+        foreach (RelicModel r in Util.GetBossedRelics<EmptyCage>())
+            if (r.Status != RelicStatus.Disabled)
             {
                 r.Status = RelicStatus.Disabled;
                 r.Flash();

@@ -53,9 +53,7 @@ public class ElectricShrympSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        if (!BossedModConfig.ElectricShrymp) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is ElectricShrymp)
-                r.Status = RelicStatus.Normal;
+        foreach (RelicModel r in Util.GetBossedRelics<ElectricShrymp>())
+            r.Status = RelicStatus.Normal;
     }
 }
