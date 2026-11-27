@@ -3,7 +3,6 @@ using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -62,31 +61,27 @@ public class SeaGlassSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        foreach (RelicModel r in Util.GetBossedRelics<SeaGlass>())
+        foreach (SeaGlass r in Util.GetBossedRelics<SeaGlass>())
             r.InvokeDisplayAmountChanged();
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!BossedModConfig.SeaGlass
-            || !LocalContext.IsMe(cardPlay.Player))
-            return;
-        foreach (RelicModel r in cardPlay.Player.Relics)
-            if (r is SeaGlass relic)
+        foreach (SeaGlass r in Util.GetBossedRelics<SeaGlass>(cardPlay.Player))
+        {
+            string color = cardPlay.Card.Pool.EnergyColorName;
+            List<string> colorsPlayed = ColorsPlayed[r]!;
+            if (!colorsPlayed.Contains(color))
             {
-                string color = cardPlay.Card.Pool.EnergyColorName;
-                List<string> colorsPlayed = ColorsPlayed[relic]!;
-                if (!colorsPlayed.Contains(color))
+                colorsPlayed.Add(color);
+                r.InvokeDisplayAmountChanged();
+                MainFile.Logger.Info("SeaGlass: played " + String.Join(",", colorsPlayed));
+                if (colorsPlayed.Count == 3)
                 {
-                    colorsPlayed.Add(color);
-                    r.InvokeDisplayAmountChanged();
-                    MainFile.Logger.Info("SeaGlass: played " + String.Join(",", colorsPlayed));
-                    if (colorsPlayed.Count == 3)
-                    {
-                        r.Flash();
-                        await PlayerCmd.GainEnergy(1, r.Owner);
-                    }
+                    r.Flash();
+                    await PlayerCmd.GainEnergy(1, r.Owner);
                 }
             }
+        }
     }
 }

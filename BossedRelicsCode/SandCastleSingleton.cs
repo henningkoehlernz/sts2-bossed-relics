@@ -1,9 +1,6 @@
 using BaseLib.Abstracts;
-using BaseLib.Utils;
-using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -37,28 +34,25 @@ public class SandCastleSingleton : CustomSingletonModel
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        foreach (RelicModel r in Util.GetBossedRelics<SandCastle>())
+        foreach (SandCastle r in Util.GetBossedRelics<SandCastle>())
             r.InvokeDisplayAmountChanged();
     }
 
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!BossedModConfig.SandCastle
-            || !cardPlay.Card.IsUpgraded
-            || !LocalContext.IsMe(cardPlay.Player))
+        if (!cardPlay.Card.IsUpgraded)
             return;
-        foreach (RelicModel r in cardPlay.Player.Relics)
-            if (r is SandCastle relic)
+        foreach (SandCastle r in Util.GetBossedRelics<SandCastle>(cardPlay.Player))
+        {
+            int threshold = r.DynamicVars.Cards.IntValue;
+            int played = RelicCounter.Get(r) + 1;
+            RelicCounter.Set(r, played);
+            if (played == threshold)
             {
-                int threshold = r.DynamicVars.Cards.IntValue;
-                int played = RelicCounter.Get(relic) + 1;
-                RelicCounter.Set(relic, played);
-                if (played == threshold)
-                {
-                    r.Flash();
-                    await CreatureCmd.GainBlock(r.Owner.Creature, threshold, ValueProp.Unpowered, null);
-                }
-                r.InvokeDisplayAmountChanged();
+                r.Flash();
+                await CreatureCmd.GainBlock(r.Owner.Creature, threshold, ValueProp.Unpowered, null);
             }
+            r.InvokeDisplayAmountChanged();
+        }
     }
 }

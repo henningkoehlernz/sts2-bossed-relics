@@ -2,7 +2,6 @@ using BaseLib.Abstracts;
 using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -38,12 +37,10 @@ public class StorybookSingleton() : CustomSingletonModel(HookType.Run)
             bool isFromCard,
             ref Task __result)
         {
-            if (!BossedModConfig.Storybook
-                || creature != creature.Player?.Creature
-                || !LocalContext.IsMe(creature.Player))
+            if (creature != creature.Player?.Creature)
                 return true;
-            foreach (RelicModel r in creature.Player.Relics)
-                if (r is Storybook storybook && !Used[storybook])
+            foreach (Storybook storybook in Util.GetBossedRelics<Storybook>(creature.Player))
+                if (!Used[storybook])
                 {
                     storybook.Flash();
                     Used[storybook] = true;

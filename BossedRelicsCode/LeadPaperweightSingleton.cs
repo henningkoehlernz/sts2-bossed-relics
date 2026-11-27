@@ -1,10 +1,8 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 
@@ -14,12 +12,10 @@ public class LeadPaperweightSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!BossedModConfig.LeadPaperweight
-            || !cardPlay.Card.Pool.IsColorless
-            || !LocalContext.IsMe(cardPlay.Player))
+        if (!cardPlay.Card.Pool.IsColorless)
             return;
-        foreach (RelicModel r in cardPlay.Player.Relics)
-            if (r is LeadPaperweight && r.Status != RelicStatus.Disabled)
+        foreach (LeadPaperweight r in Util.GetBossedRelics<LeadPaperweight>(cardPlay.Player))
+            if (r.Status != RelicStatus.Disabled)
             {
                 if (r.Status == RelicStatus.Active)
                 {
@@ -34,7 +30,7 @@ public class LeadPaperweightSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom combatRoom)
     {
-        foreach (RelicModel r in Util.GetBossedRelics<LeadPaperweight>())
+        foreach (LeadPaperweight r in Util.GetBossedRelics<LeadPaperweight>())
             r.Status = RelicStatus.Normal;
     }
 }

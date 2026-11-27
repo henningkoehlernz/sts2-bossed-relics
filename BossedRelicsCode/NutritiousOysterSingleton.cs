@@ -17,13 +17,10 @@ public class NutritiousOysterSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!BossedModConfig.NutritiousOyster
-            || cardPlay.Card.Type != CardType.Attack
-            || !LocalContext.IsMe(cardPlay.Player))
+        if (cardPlay.Card.Type != CardType.Attack)
             return;
-        foreach (RelicModel r in cardPlay.Player.Relics)
-            if (r is NutritiousOyster)
-                r.Status = RelicStatus.Disabled;
+        foreach (NutritiousOyster r in Util.GetBossedRelics<NutritiousOyster>(cardPlay.Player))
+            r.Status = RelicStatus.Disabled;
     }
 
     public override async Task BeforeSideTurnStart(
@@ -40,7 +37,7 @@ public class NutritiousOysterSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        foreach (RelicModel r in Util.GetBossedRelics<NutritiousOyster>())
+        foreach (NutritiousOyster r in Util.GetBossedRelics<NutritiousOyster>())
             r.Status = RelicStatus.Normal;
     }
 

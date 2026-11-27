@@ -2,7 +2,6 @@ using BaseLib.Abstracts;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -48,26 +47,20 @@ public class PandorasBoxSingleton : CustomSingletonModel
 
     public override async Task AfterCombatEnd(CombatRoom room)
     {
-        if (!BossedModConfig.PandorasBox) return;
-        foreach (RelicModel r in Util.GetPlayer()?.Relics ?? [])
-            if (r is PandorasBox)
-                r.InvokeDisplayAmountChanged();
+        foreach (PandorasBox r in Util.GetBossedRelics<PandorasBox>())
+            r.InvokeDisplayAmountChanged();
     }
 
     public override async Task AfterAutoPrePlayPhaseEntered(PlayerChoiceContext choiceContext, Player player)
     {
-        if (!BossedModConfig.PandorasBox
-            || !LocalContext.IsMe(player))
-            return;
-        foreach (RelicModel r in player.Relics)
-            if (r is PandorasBox)
+        foreach (PandorasBox r in Util.GetBossedRelics<PandorasBox>(player))
+        {
+            r.InvokeDisplayAmountChanged();
+            if (r.DisplayAmount == 0)
             {
-                r.InvokeDisplayAmountChanged();
-                if (r.DisplayAmount == 0)
-                {
-                    r.Flash();
-                    await CardPileCmd.AutoPlayFromDrawPile(choiceContext, r.Owner, 1, CardPilePosition.Top, false);
-                }
+                r.Flash();
+                await CardPileCmd.AutoPlayFromDrawPile(choiceContext, r.Owner, 1, CardPilePosition.Top, false);
             }
+        }
     }
 }

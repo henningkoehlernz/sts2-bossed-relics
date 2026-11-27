@@ -1,5 +1,4 @@
 using BaseLib.Abstracts;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
@@ -12,16 +11,10 @@ public class SilverCrucibleSingleton() : CustomSingletonModel(HookType.Combat)
 {
     private static Decimal GetModifier(CardModel? cardSource)
     {
-        if (!BossedModConfig.SilverCrucible
-            || cardSource == null
-            || !cardSource.IsUpgraded
-            || !LocalContext.IsMe(cardSource.Owner))
+        if (cardSource == null
+            || !cardSource.IsUpgraded)
             return 0;
-        int total = 0;
-        foreach (RelicModel r in cardSource.Owner.Relics)
-            if (r is SilverCrucible)
-                total++;
-        return total;
+        return Util.GetBossedRelics<SilverCrucible>(cardSource.Owner).Count();
     }
 
     public override Decimal ModifyDamageAdditive(

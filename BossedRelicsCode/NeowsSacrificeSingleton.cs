@@ -1,5 +1,4 @@
 using BaseLib.Abstracts;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Potions;
@@ -13,22 +12,20 @@ public class NeowsSacrificeSingleton() : CustomSingletonModel(HookType.Run)
 {
     public override bool TryModifyRewards(Player player, List<Reward> rewards, AbstractRoom? room)
     {
-        if (!BossedModConfig.NeowsSacrifice
-            || room is null
+        if (room is null
             || !room.RoomType.IsCombatRoom()
-            || room.RoomType == RoomType.Boss && player.RunState.CurrentActIndex >= player.RunState.Acts.Count - 1
-            || !LocalContext.IsMe(player))
+            || room.RoomType == RoomType.Boss && player.RunState.CurrentActIndex >= player.RunState.Acts.Count - 1)
             return false;
-        NeowsSacrifice? relic = player.GetRelic<NeowsSacrifice>();
-        if (relic is not null)
+        int relicCount = Util.GetBossedRelics<NeowsSacrifice>(player).Count();
+        if (relicCount > 0)
         {
-            int chance = room.RoomType == RoomType.Boss ? 15 : room.RoomType == RoomType.Elite ? 10 : 5;
+            int baseChance = room.RoomType == RoomType.Boss ? 15 : room.RoomType == RoomType.Elite ? 10 : 5;
+            int chance = Math.Min(baseChance * relicCount, 100);
             int roll = player.PlayerRng.Rewards.NextInt() % 100;
             MainFile.Logger.Info("Neow's Sacrifice: roll=" + roll + " (" + chance + "% chance)");
             if (roll < chance)
             {
                 rewards.Add(new PotionReward(ModelDb.Potion<Ambergris>().ToMutable(), player));
-                relic.Flash();
                 return true;
             }
         }

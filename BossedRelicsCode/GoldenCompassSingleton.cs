@@ -2,7 +2,6 @@ using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Map;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 using MegaCrit.Sts2.Core.Runs;
@@ -36,13 +35,12 @@ public class GoldenCompassSingleton : CustomSingletonModel
         MainFile.Logger.Info($"Golden Compass: {earlierCol} -> {crossedCol} -> {currentCol} ({(straight ? "" : "not ")}straight enough)");
         if (!straight)
             return;
-        foreach (RelicModel r in player.Relics)
-            if (r is GoldenCompass relic)
-            {
-                r.Flash();
-                int goldGain = RelicCounter.Get(relic);
-                await PlayerCmd.GainGold(goldGain, player);
-                RelicCounter.Set(relic, goldGain + 1);
-            }
+        foreach (GoldenCompass r in player.Relics.OfType<GoldenCompass>())
+        {
+            r.Flash();
+            int goldGain = RelicCounter.Get(r);
+            await PlayerCmd.GainGold(goldGain, player);
+            RelicCounter.Set(r, goldGain + 1);
+        }
     }
 }

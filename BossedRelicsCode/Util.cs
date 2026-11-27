@@ -43,14 +43,14 @@ public static class Util
         return player;
     }
 
-    public static IEnumerable<RelicModel> GetRelics<T>(RunState? runState = null) where T : RelicModel
+    public static IEnumerable<T> GetBossedRelics<T>(Player player) where T : RelicModel
     {
-        return Util.GetPlayer(runState ?? GetRun())?.Relics.Where(r => r is T) ?? [];
+        return BossedModConfig.IsBossed<T>() && LocalContext.IsMe(player) ? player.Relics.OfType<T>() : [];
     }
 
-    public static IEnumerable<RelicModel> GetBossedRelics<T>(RunState? runState = null) where T : RelicModel
+    public static IEnumerable<T> GetBossedRelics<T>() where T : RelicModel
     {
-        return BossedModConfig.IsBossed<T>() ? GetRelics<T>(runState) : [];
+        return BossedModConfig.IsBossed<T>() ? GetPlayer()?.Relics.OfType<T>() ?? [] : [];
     }
 
     public static List<CardModel> CombatPile(Player player)

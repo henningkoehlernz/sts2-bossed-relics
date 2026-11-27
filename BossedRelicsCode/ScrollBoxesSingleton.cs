@@ -13,13 +13,10 @@ public class ScrollBoxesSingleton() : CustomSingletonModel(HookType.Run)
         MerchantEntry entry,
         Decimal originalPrice)
     {
-        if (BossedModConfig.ScrollBoxes
-            && entry is MerchantCardEntry
-            && LocalContext.IsMe(player))
+        if (entry is MerchantCardEntry)
         {
-            ScrollBoxes? relic = player.GetRelic<ScrollBoxes>();
-            if (relic != null)
-                return originalPrice / 2;
+            foreach (ScrollBoxes r in Util.GetBossedRelics<ScrollBoxes>(player))
+                originalPrice /= 2;
         }
         return originalPrice;
     }

@@ -9,7 +9,7 @@ public class TinyMailboxSingleton() : CustomSingletonModel(HookType.Run)
 {
     public override async Task AfterPotionDiscarded(PotionModel potion)
     {
-        foreach (RelicModel r in Util.GetBossedRelics<TinyMailbox>())
+        foreach (TinyMailbox r in Util.GetBossedRelics<TinyMailbox>())
         {
             r.Flash();
             await CreatureCmd.Heal(r.Owner.Creature, 5);

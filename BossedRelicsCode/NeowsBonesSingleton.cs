@@ -2,7 +2,6 @@ using BaseLib.Abstracts;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Combat;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
@@ -29,19 +28,16 @@ public class NeowsBonesSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCardExhausted(PlayerChoiceContext choiceContext, CardModel card, bool causedByEthereal)
     {
-        if (!BossedModConfig.NeowsBones
-            || card.Type != CardType.Curse
-            || !CombatManager.Instance.IsInProgress
-            || !LocalContext.IsMe(card.Owner))
+        if (card.Type != CardType.Curse
+            || !CombatManager.Instance.IsInProgress)
             return;
-        foreach (RelicModel r in card.Owner.Relics)
-            if (r is NeowsBones)
-            {
-                r.Flash();
-                RunRngSet rng = r.Owner.RunState.Rng;
-                int damage = 2 + rng.Niche.NextInt(6) + rng.Niche.NextInt(6);
-                IEnumerable<Creature>? targets = r.Owner.Creature.CombatState?.Creatures.Where(c => c.IsHittable);
-                await PowerCmd.Apply<DoomPower>(choiceContext, targets, damage, r.Owner.Creature, card);
-            }
+        foreach (NeowsBones r in Util.GetBossedRelics<NeowsBones>(card.Owner))
+        {
+            r.Flash();
+            RunRngSet rng = r.Owner.RunState.Rng;
+            int damage = 2 + rng.Niche.NextInt(6) + rng.Niche.NextInt(6);
+            IEnumerable<Creature>? targets = r.Owner.Creature.CombatState?.Creatures.Where(c => c.IsHittable);
+            await PowerCmd.Apply<DoomPower>(choiceContext, targets, damage, r.Owner.Creature, card);
+        }
     }
 }

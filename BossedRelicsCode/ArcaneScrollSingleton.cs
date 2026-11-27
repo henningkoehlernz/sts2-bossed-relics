@@ -1,10 +1,8 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
-using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
 using MegaCrit.Sts2.Core.Rooms;
 
@@ -14,12 +12,10 @@ public class ArcaneScrollSingleton() : CustomSingletonModel(HookType.Combat)
 {
     public override async Task AfterCardPlayed(PlayerChoiceContext choiceContext, CardPlay cardPlay)
     {
-        if (!BossedModConfig.ArcaneScroll
-            || cardPlay.Card.Rarity != CardRarity.Rare
-            || !LocalContext.IsMe(cardPlay.Player))
+        if (cardPlay.Card.Rarity != CardRarity.Rare)
             return;
-        foreach (RelicModel r in cardPlay.Player.Relics)
-            if (r is ArcaneScroll && r.Status != RelicStatus.Disabled)
+        foreach (ArcaneScroll r in Util.GetBossedRelics<ArcaneScroll>(cardPlay.Player))
+            if (r.Status != RelicStatus.Disabled)
             {
                 if (r.Status == RelicStatus.Active)
                 {
@@ -34,7 +30,7 @@ public class ArcaneScrollSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterCombatEnd(CombatRoom combatRoom)
     {
-        foreach (RelicModel r in Util.GetBossedRelics<ArcaneScroll>())
+        foreach (ArcaneScroll r in Util.GetBossedRelics<ArcaneScroll>())
             r.Status = RelicStatus.Normal;
     }
 }
