@@ -30,7 +30,7 @@ public class EmptyCageSingleton() : CustomSingletonModel(HookType.Combat)
 
     public override async Task AfterShuffle(PlayerChoiceContext choiceContext, Player shuffler)
     {
-        foreach (EmptyCage r in Util.GetBossedRelics<EmptyCage>())
+        foreach (EmptyCage r in Util.GetBossedRelics<EmptyCage>(shuffler))
             if (r.Status != RelicStatus.Disabled)
             {
                 r.Status = RelicStatus.Disabled;
