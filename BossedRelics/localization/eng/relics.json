@@ -11,6 +11,7 @@
   "GOLDEN_COMPASS.bossed": "Replace the [gold]Act[/gold] [blue]2[/blue] Map with a single special path. When you cross a room in a straight line, gain [blue]13[/blue] [gold]Gold[/gold] and raise this amount by [blue]1[/blue].",
   "GOLDEN_PEARL.bossed": "Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]1%[/blue].",
   "HEFTY_TABLET.bossed": "Choose [blue]1[/blue] of [blue]{Cards}[/blue] Rare cards to add to your [gold]Deck[/gold], and add [blue]1[/blue] [red]Injury[/red] to your [gold]Deck[/gold]. Whenever you play a Rare card, [gold]Exhaust[/gold] all [red]Curses[/red] in your hand.",
+  "JEWELRY_BOX.bossed": "Add [blue]1[/blue] [gold]Apotheosis[/gold] to your [gold]Deck[/gold]. [gold]Upgrade[/gold] all cards you create during combat.",
   "KALEIDOSCOPE.bossed": "Obtain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards} from other characters. Gain {energyPrefix:energyIcons(1)} the second time you play a foreign card each combat.",
   "LARGE_CAPSULE.bossed": "Obtain [blue]{Relics}[/blue] random [gold]{Relics:plural:Relic|Relics}[/gold]. Add an additional [gold]Strike[/gold] and [gold]Defend[/gold] to your [gold]Deck[/gold]. While you have fewer HP than basic cards, reduce all damage taken by [blue]1[/blue].",
   "LAVA_ROCK.bossed": "The Act 1 Boss drops [blue]{Relics}[/blue] [gold]Relics[/gold]. Start each [gold]Boss[/gold] combat with [blue]1[/blue] [gold]Strength[/gold].",
