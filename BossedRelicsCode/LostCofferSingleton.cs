@@ -1,6 +1,5 @@
 using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Commands;
-using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Models;
@@ -26,9 +25,6 @@ public class LostCofferSingleton() : CustomSingletonModel(HookType.Run)
 
     public override async Task AfterPotionUsed(PotionModel potion, Creature? target)
     {
-        if (!BossedModConfig.LostCoffer
-            || !LocalContext.IsMe(potion.Owner))
-            return;
         foreach (LostCoffer r in Util.GetBossedRelics<LostCoffer>(potion.Owner))
         {
             r.Flash();

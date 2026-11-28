@@ -33,6 +33,7 @@
   "PAELS_TOOTH.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. After each combat, randomly add [blue]1[/blue] back [gold]Upgraded[/gold]. When you add or remove a card from your deck, gain [blue]1[/blue] Max HP.{CardTitles.StringValue:cond:\n\nCards devoured:\n{}|}",
   "PANDORAS_BOX.bossed": "[gold]Transform[/gold] ALL [blue]X[/blue] [gold]Strikes[/gold] and [gold]Defends[/gold]. At the start of turn [blue]X+1[/blue] and after, play the top card of your draw pile.",
   "PEAR.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "PHIAL_HOLSTER.bossed": "Gain [blue]{PotionSlots}[/blue] potion {PotionSlots:plural:slot|slots} and procure [blue]{Potions}[/blue] random [gold]{Potions:plural:Potion|Potions}[/gold]. When you use a potion, heal [blue]2[/blue] HP.",
   "POMANDER.bossed": "[gold]Upgrade[/gold] a card. Whenever you add a Common card to your [gold]Deck[/gold], [gold]Upgrade[/gold] it.",
   "PRECARIOUS_SHEARS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold] and lose [blue]{Damage}[/blue] HP. Merchant card removal can be used indefinitely.",
   "PRECISE_SCISSORS.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Merchant card removal cost increases are reduced by [blue]80%[/blue].",

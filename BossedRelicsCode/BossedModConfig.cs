@@ -38,6 +38,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool PaelsTooth { get; set; } = true;
    public static bool PandorasBox { get; set; } = true;
    public static bool Pear { get; set; } = true;
+   public static bool PhialHolster { get; set; } = true;
    public static bool Pomander { get; set; } = true;
    public static bool PrecariousShears { get; set; } = true;
    public static bool PreciseScissors { get; set; } = true;
