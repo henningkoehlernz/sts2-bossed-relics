@@ -32,6 +32,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool NeowsTorment { get; set; } = true;
    public static bool NewLeaf { get; set; } = true;
    public static bool NutritiousOyster { get; set; } = true;
+   public static bool NutritiousSoup { get; set; } = true;
    public static bool PaelsClaw { get; set; } = true;
    public static bool PaelsGrowth { get; set; } = true;
    public static bool PaelsHorn { get; set; } = true;
