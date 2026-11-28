@@ -27,7 +27,6 @@ public class NutritiousOysterSingleton() : CustomSingletonModel(HookType.Combat)
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!BossedModConfig.NutritiousOyster) return;
         foreach (NutritiousOyster r in Util.GetBossedRelics<NutritiousOyster>(side, participants))
             r.Status = RelicStatus.Active;
     }
