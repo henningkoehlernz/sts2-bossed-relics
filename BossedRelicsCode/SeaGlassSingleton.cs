@@ -50,7 +50,6 @@ public class SeaGlassSingleton() : CustomSingletonModel(HookType.Combat)
         IReadOnlyList<Creature> participants,
         ICombatState combatState)
     {
-        if (!BossedModConfig.SeaGlass) return;
         foreach (SeaGlass r in Util.GetBossedRelics<SeaGlass>(side, participants))
         {
             ColorsPlayed[r]!.Clear();
