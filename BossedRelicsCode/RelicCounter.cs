@@ -13,7 +13,7 @@ public static class RelicCounter
     {
         public required Predicate<Input> ShowCounter;
         public required Func<Input, int> DisplayAmount;
-        public required SavedSpireField<RelicModel, int> Counter;
+        public SavedSpireField<RelicModel, int>? Counter;
     }
     private static readonly Dictionary<Type, CounterProperties> CounterPropertiesMap = new();
 
@@ -26,7 +26,7 @@ public static class RelicCounter
         {
             if (CounterPropertiesMap.TryGetValue(__instance.GetType(), out var cp) && BossedModConfig.IsBossed(__instance))
             {
-                __result = cp.DisplayAmount((__instance, cp.Counter[__instance]));
+                __result = cp.DisplayAmount((__instance, cp.Counter?[__instance] ?? 0));
                 return false;
             }
             return true;
@@ -38,7 +38,7 @@ public static class RelicCounter
         {
             if (CounterPropertiesMap.TryGetValue(__instance.GetType(), out var cp) && BossedModConfig.IsBossed(__instance))
             {
-                __result = cp.ShowCounter((__instance, cp.Counter[__instance]));
+                __result = cp.ShowCounter((__instance, cp.Counter?[__instance] ?? 0));
                 return false;
             }
             return true;
@@ -61,6 +61,16 @@ public static class RelicCounter
         CounterPropertiesMap.Add(typeof(T), cp);
     }
 
+    public static void CreateStateless<T>(Predicate<Input> showCounter, Func<Input, int> displayAmount) where T : RelicModel
+    {
+        var cp = new CounterProperties
+        {
+            ShowCounter = showCounter,
+            DisplayAmount = displayAmount
+        };
+        CounterPropertiesMap.Add(typeof(T), cp);
+    }
+
     public static void Create<T>(int defaultVal = 0) where T : RelicModel
     {
         var cp = new CounterProperties
@@ -75,29 +85,43 @@ public static class RelicCounter
     public static int Get(RelicModel r)
     {
         if (CounterPropertiesMap.TryGetValue(r.GetType(), out var cp))
+        {
+            if (cp.Counter is null)
+            {
+                MainFile.Logger.Error($"RelicCounter.Get: {r.GetType()} is stateless");
+                return 0;
+            }
             return cp.Counter[r];
-        throw new KeyNotFoundException($"Relic counter for {r.GetType()} not found");
+        }
+        MainFile.Logger.Error($"RelicCounter.Get: {r.GetType()} not found");
+        return 0;
     }
 
     public static void Set(RelicModel r, int value)
     {
         if (CounterPropertiesMap.TryGetValue(r.GetType(), out var cp))
         {
-            cp.Counter[r] = value;
+            if (cp.Counter is null)
+                MainFile.Logger.Error($"RelicCounter.Set: {r.GetType()} is stateless");
+            else
+                cp.Counter[r] = value;
             r.InvokeDisplayAmountChanged();
         }
         else
-            throw new KeyNotFoundException($"Relic counter for {r.GetType()} not found");
+            MainFile.Logger.Error($"RelicCounter.Set: {r.GetType()} not found");
     }
 
     public static void Add(RelicModel r, int value)
     {
         if (CounterPropertiesMap.TryGetValue(r.GetType(), out var cp))
         {
-            cp.Counter[r] += value;
+            if (cp.Counter is null)
+                MainFile.Logger.Error($"RelicCounter.Add: {r.GetType()} is stateless");
+            else
+                cp.Counter[r] += value;
             r.InvokeDisplayAmountChanged();
         }
         else
-            throw new KeyNotFoundException($"Relic counter for {r.GetType()} not found");
+            MainFile.Logger.Error($"RelicCounter.Add: {r.GetType()} not found");
     }
 }
