@@ -9,6 +9,7 @@
   "CLAWS.bossed": "[gold]Transform[/gold] up to [blue]{Cards}[/blue] {Cards:plural:card|cards} into [gold]Maul[/gold]. If you did not play any [gold]Maul[/gold] during your turn, gain [blue]1[/blue] [gold]Strength[/gold].",
   "CURSED_PEARL.bossed": "Receive [red]Greed[/red]. Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]3%[/blue].",
   "DISTINGUISHED_CAPE.bossed": "Add [blue]{Curses}[/blue] random [red]Curses[/red] and [blue]{Cards}[/blue] [gold]{Cards:plural:Apparition|Apparitions}[/gold] to your [gold]Deck[/gold]. Reduce all HP loss to [blue]3x[/blue] turn number.",
+  "DOLLYS_MIRROR.bossed": "Obtain an additional copy of a card in your [gold]Deck[/gold]. The first time you play two identical cards in a row each combat, create an [gold]Ethereal[/gold] copy.",
   "DOWSING_ROD.bossed": "Add [blue]1[/blue] [gold]Dowsing[/gold] to your [gold]Deck[/gold]. The first time you draw an [red]Unplayable[/red] card each combat, [gold]Exhaust[/gold] it and draw a card.",
   "DUSTY_TOME.bossed": "Obtain {AncientCard.StringValue:cond:[gold]{}+[/gold]|an [gold]Ancient Card[/gold]}. Whenever you play an [gold]Ancient[/gold] card, draw a card.",
   "ECTOPLASM.bossed": "You gain [blue]50%[/blue] less [gold]Gold[/gold]. Gain {Energy:energyIcons()} at the start of each turn.",
