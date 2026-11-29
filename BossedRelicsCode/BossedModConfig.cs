@@ -24,6 +24,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool FurCoat { get; set; } = true;
    public static bool GlassEye { get; set; } = true;
    public static bool Glitter { get; set; } = true;
+   public static bool GnarledHammer { get; set; } = true;
    public static bool GoldenCompass { get; set; } = true;
    public static bool GoldenPearl { get; set; } = true;
    public static bool HeftyTablet { get; set; } = true;
