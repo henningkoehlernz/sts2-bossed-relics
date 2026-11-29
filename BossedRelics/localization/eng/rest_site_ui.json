@@ -1,0 +1,5 @@
+{
+  "OPTION_BOSSED_SHARPEN.description": "Increase the [purple]Enchantment[/purple] value of all [gold]Sharp[/gold] cards by [blue]1[/blue].",
+  "OPTION_BOSSED_SHARPEN.descriptionDisabled": "[red]You have no available cards to Sharpen.[/red]",
+  "OPTION_BOSSED_SHARPEN.name": "Sharpen"
+}

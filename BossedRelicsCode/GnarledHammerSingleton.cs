@@ -1,26 +1,17 @@
 using BaseLib.Abstracts;
-using MegaCrit.Sts2.Core.Commands;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Models;
-using MegaCrit.Sts2.Core.Models.Enchantments;
+using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Models.Relics;
 
 namespace BossedRelics.BossedRelicsCode;
 
 public class GnarledHammerSingleton() : CustomSingletonModel(HookType.Run)
 {
-    public override async Task AfterRestSiteSmith(Player player)
+    public override bool TryModifyRestSiteOptions(Player player, ICollection<RestSiteOption> options)
     {
-        foreach (GnarledHammer r in Util.GetBossedRelics<GnarledHammer>(player))
-        {
-            List<CardModel> sharpCards = player.Deck.Cards.Where(c => c.Enchantment is Sharp).ToList();
-            if (sharpCards.Count > 0)
-                r.Flash();
-            foreach (CardModel card in sharpCards)
-            {
-                card.Enchantment!.Amount += 1;
-                CardCmd.Preview(card);
-            }
-        }
+        if (!Util.GetBossedRelics<GnarledHammer>(player).Any())
+            return false;
+        options.Add(new SharpenRestSiteOption(player));
+        return true;
     }
 }
