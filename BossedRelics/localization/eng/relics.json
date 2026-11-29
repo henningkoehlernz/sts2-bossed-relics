@@ -10,6 +10,7 @@
   "EMPTY_CAGE.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the first time you shuffle your draw pile each turn.",
   "FUR_COAT.bossed": "Mark [blue]{Combats}[/blue] random combats. Enemies in those rooms have [blue]1[/blue] HP. Damage taken cannot exceed the attacker's HP.",
   "GLASS_EYE.bossed": "Obtain [blue]2[/blue] [gold]Common[/gold] cards, [blue]2[/blue] [gold]Uncommon[/gold] cards, and [blue]1[/blue] [gold]Rare[/gold] card. Gain {energyPrefix:energyIcons(1)} whenever you play a [gold]Common[/gold], [gold]Uncommon[/gold] and [gold]Rare[/gold] card in sequence.",
+  "GLITTER.bossed": "[gold]Enchant[/gold] all card rewards with [purple]Glam[/purple]. Whenever you play an [gold]Enchanted[/gold] card, create a [purple]Glitter Bomb[/purple] that deals [blue]3[/blue] damage and explodes the next turn.",
   "GOLDEN_COMPASS.bossed": "Replace the [gold]Act[/gold] [blue]2[/blue] Map with a single special path. When you cross a room in a straight line, gain [blue]13[/blue] [gold]Gold[/gold] and raise this amount by [blue]1[/blue].",
   "GOLDEN_PEARL.bossed": "Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you climb a floor, increase [gold]Gold[/gold] by [blue]1%[/blue].",
   "HEFTY_TABLET.bossed": "Choose [blue]1[/blue] of [blue]{Cards}[/blue] Rare cards to add to your [gold]Deck[/gold], and add [blue]1[/blue] [red]Injury[/red] to your [gold]Deck[/gold]. Whenever you play a Rare card, [gold]Exhaust[/gold] all [red]Curses[/red] in your hand.",
