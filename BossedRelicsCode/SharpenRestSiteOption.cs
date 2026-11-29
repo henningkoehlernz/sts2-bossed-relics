@@ -1,6 +1,6 @@
+using BaseLib.Abstracts;
 using MegaCrit.Sts2.Core.Entities.Cards;
 using MegaCrit.Sts2.Core.Entities.Players;
-using MegaCrit.Sts2.Core.Entities.RestSite;
 using MegaCrit.Sts2.Core.Helpers;
 using MegaCrit.Sts2.Core.Localization;
 using MegaCrit.Sts2.Core.Models;
@@ -10,9 +10,10 @@ using MegaCrit.Sts2.Core.Nodes.Vfx;
 
 namespace BossedRelics.BossedRelicsCode;
 
-public sealed class SharpenRestSiteOption(Player owner) : RestSiteOption(owner)
+public sealed class SharpenRestSiteOption(Player owner) : CustomRestSiteOption(owner)
 {
     public override string OptionId => "BOSSED_SHARPEN";
+    public override string? CustomIconPath => $"{MainFile.ModId}/images/option_sharpen.png";
 
     public override LocString Description
     {
