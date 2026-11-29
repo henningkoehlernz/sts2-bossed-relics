@@ -7,6 +7,7 @@ internal class BossedModConfig : SimpleModConfig
 {
    public static bool ArcaneScroll { get; set; } = true;
    public static bool ArchaicTooth { get; set; } = true;
+   public static bool Astrolabe { get; set; } = true;
    public static bool BeautifulBracelet { get; set; } = true;
    public static bool CallingBell { get; set; } = true;
    public static bool Claws { get; set; } = true;
