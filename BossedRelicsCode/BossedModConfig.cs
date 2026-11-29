@@ -13,6 +13,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool CursedPearl { get; set; } = true;
    public static bool DistinguishedCape { get; set; } = true;
    public static bool DowsingRod { get; set; } = true;
+   public static bool Ectoplasm { get; set; } = true;
    public static bool ElectricShrymp { get; set; } = true;
    public static bool EmptyCage { get; set; } = true;
    public static bool FurCoat { get; set; } = true;
