@@ -10,6 +10,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool Astrolabe { get; set; } = true;
    public static bool BeautifulBracelet { get; set; } = true;
    public static bool CallingBell { get; set; } = true;
+   public static bool ChoicesParadox { get; set; } = true;
    public static bool Claws { get; set; } = true;
    public static bool CursedPearl { get; set; } = true;
    public static bool DistinguishedCape { get; set; } = true;
