@@ -15,6 +15,9 @@ public class SilkenTressSingleton() : CustomSingletonModel(HookType.Combat)
     {
         foreach (SilkenTress r in Util.GetBossedRelics<SilkenTress>(side, participants))
         {
+            int turnNumber = r.Owner.PlayerCombatState?.TurnNumber ?? 1;
+            if (turnNumber > 2)
+                return;
             Glam glam = ModelDb.Enchantment<Glam>();
             List<CardModel> choices = Util.CombatPile(r.Owner).Where(glam.CanEnchant).ToList();
             if (choices.Count > 0)
