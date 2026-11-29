@@ -58,6 +58,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool PrecariousShears { get; set; } = true;
    public static bool PreciseScissors { get; set; } = true;
    public static bool PreservedFog { get; set; } = true;
+   public static bool PunchDagger { get; set; } = true;
    public static bool RunicPyramid { get; set; } = true;
    public static bool SandCastle { get; set; } = true;
    public static bool SeaGlass { get; set; } = true;
