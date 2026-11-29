@@ -41,6 +41,7 @@
   "NUTRITIOUS_OYSTER.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. If you did not play any Attacks during your turn, gain [blue]2[/blue] [gold]Block[/gold].",
   "NUTRITIOUS_SOUP.bossed": "[gold]Enchant[/gold] all [blue]X[/blue] [gold]Strikes[/gold] in your [gold]Deck[/gold] with [purple]Tezcatara's Ember[/purple]. Heal [green]7-X[/green] HP at the end of combat.",
   "OLD_COIN.bossed": "Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you gain [gold]Gold[/gold], gain [blue]1[/blue] more.",
+  "ORRERY.bossed": "Upon pickup, gain [blue]{Cards}[/blue] card {Cards:plural:reward|rewards}. For every [blue]{Cards}[/blue] cards added to your deck, [gold]Upgrade[/gold] a random card.",
   "PAELS_CLAW.bossed": "[gold]Enchant[/gold] all [gold]Defends[/gold] with [purple]{EnchantmentName}[/purple]. Start combat with [blue]3[/blue] [gold]Strength[/gold], but lose [blue]1[/blue] [gold]Strength[/gold] when you play a [purple]{EnchantmentName}[/purple] card.",
   "PAELS_GROWTH.bossed": "[gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. Whenever you [gold]Upgrade[/gold] a card in your deck, [gold]Upgrade[/gold] all duplicates.",
   "PAELS_HORN.bossed": "Add [blue]2[/blue] [gold]Relax[/gold] to your [gold]Deck[/gold]. Whenever you [gold]Exhaust[/gold] an [gold]Ancient[/gold] card, draw [blue]1[/blue] card and gain {energyPrefix:energyIcons(1)}.",
