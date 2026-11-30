@@ -1,0 +1,9 @@
+﻿{
+  "title": "Bossed Relics",
+  "description": "Improves some of the weaker or inactive relics.",
+  "visibility": "public",
+  "changeNote": "None",
+  "tags": ["Modifiers", "Relics"],
+  "dependencies": [3737335127],
+  "contentDescriptors": []
+}
