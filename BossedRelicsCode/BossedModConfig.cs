@@ -5,6 +5,7 @@ namespace BossedRelics.BossedRelicsCode;
 
 internal class BossedModConfig : SimpleModConfig
 {
+   public static bool AlchemicalCoffer { get; set; } = true;
    public static bool ArcaneScroll { get; set; } = true;
    public static bool ArchaicTooth { get; set; } = true;
    public static bool Astrolabe { get; set; } = true;
