@@ -1,4 +1,5 @@
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Models.Relics;
 
@@ -10,7 +11,7 @@ public static class EctoplasmPatch
     [HarmonyPrefix]
     internal static bool BeforeModifyGoldGain(Ectoplasm __instance, Player player, Decimal amount, ref Decimal __result)
     {
-        if (BossedModConfig.Ectoplasm)
+        if (BossedModConfig.Ectoplasm && LocalContext.IsMe(player))
         {
             __instance.Flash();
             __result = amount / 2;

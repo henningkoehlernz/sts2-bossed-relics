@@ -1,5 +1,6 @@
 using BaseLib.Abstracts;
 using HarmonyLib;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
 using MegaCrit.Sts2.Core.Entities.Relics;
@@ -45,7 +46,7 @@ public class LizardTailSingleton : CustomSingletonModel
         internal static async Task AfterAfterPreventingDeath(Task __result, LizardTail __instance, Creature creature)
         {
             await __result;
-            if (BossedModConfig.LizardTail)
+            if (BossedModConfig.LizardTail && LocalContext.IsMe(creature.Player))
                 ModifyCountdown(__instance,5);
         }
     }

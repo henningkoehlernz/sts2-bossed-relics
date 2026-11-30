@@ -32,7 +32,7 @@ public static class CardTransformPatch
     }
 
     [HarmonyPrefix]
-    internal static bool BeforeCardTransform(IEnumerable<CardTransformation> transformations, Rng? rng, CardPreviewStyle style, ref Task __result)
+    internal static bool BeforeCardTransform(IEnumerable<CardTransformation> transformations, ref Task __result)
     {
         __result = HandleCardTransforms(transformations);
         return true;

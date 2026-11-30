@@ -19,7 +19,7 @@ public static int PriceIncrease
 public class PreciseScissorsPatch
 {
     [HarmonyPrefix]
-    internal static bool BeforePriceIncrease(MerchantCardRemovalEntry __instance, ref int __result)
+    internal static bool BeforePriceIncrease(ref int __result)
     {
         if (!BossedModConfig.PreciseScissors)
             return true;

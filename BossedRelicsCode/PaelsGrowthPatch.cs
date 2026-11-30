@@ -11,7 +11,7 @@ namespace BossedRelics.BossedRelicsCode;
 public static class PaelsGrowthPatch
 {
     [HarmonyPrefix]
-    internal static bool BeforeUpgrade(ref IEnumerable<CardModel> cards, CardPreviewStyle style)
+    internal static bool BeforeUpgrade(ref IEnumerable<CardModel> cards)
     {
         if (!BossedModConfig.PaelsGrowth)
             return true;
