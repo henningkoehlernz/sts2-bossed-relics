@@ -24,6 +24,7 @@
   "HEFTY_TABLET.bossed": "Choose [blue]1[/blue] of [blue]{Cards}[/blue] Rare cards to add to your [gold]Deck[/gold], and add [blue]1[/blue] [red]Injury[/red] to your [gold]Deck[/gold]. Whenever you play a Rare card, [gold]Exhaust[/gold] all [red]Curses[/red] in your hand.",
   "JEWELRY_BOX.bossed": "Add [blue]1[/blue] [gold]Apotheosis[/gold] to your [gold]Deck[/gold]. [gold]Upgrade[/gold] all cards you create during combat.",
   "KALEIDOSCOPE.bossed": "Obtain [blue]{Cards}[/blue] {Cards:plural:card reward|card rewards} from other characters. Gain {energyPrefix:energyIcons(1)} the second time you play a foreign card each combat.",
+  "KIFUDA.description": "Upon pickup, [gold]Enchant[/gold] up to [blue]{Cards}[/blue] {Cards:plural:card|cards} with [purple]Adroit[/purple]. Block gained from [gold]Enchanted[/gold] cards cannot be less than [blue]4[/blue].",
   "LARGE_CAPSULE.bossed": "Obtain [blue]{Relics}[/blue] random [gold]{Relics:plural:Relic|Relics}[/gold]. Add an additional [gold]Strike[/gold] and [gold]Defend[/gold] to your [gold]Deck[/gold]. While you have fewer HP than basic cards, reduce all damage taken by [blue]1[/blue].",
   "LAVA_ROCK.bossed": "The Act 1 Boss drops [blue]{Relics}[/blue] [gold]Relics[/gold]. Start each [gold]Boss[/gold] combat with [blue]1[/blue] [gold]Strength[/gold].",
   "LEAD_PAPERWEIGHT.bossed": "Choose [blue]1[/blue] of [blue]2[/blue] Colorless cards to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the second time you play a Colorless card each combat.",

@@ -30,6 +30,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool HeftyTablet { get; set; } = true;
    public static bool JewelryBox { get; set; } = true;
    public static bool Kaleidoscope { get; set; } = true;
+   public static bool Kifuda { get; set; } = true;
    public static bool LargeCapsule { get; set; } = true;
    public static bool LavaRock { get; set; } = true;
    public static bool LeadPaperweight { get; set; } = true;
