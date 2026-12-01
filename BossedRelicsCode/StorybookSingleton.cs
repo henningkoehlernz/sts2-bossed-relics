@@ -2,8 +2,10 @@ using BaseLib.Abstracts;
 using BaseLib.Utils;
 using HarmonyLib;
 using MegaCrit.Sts2.Core.Commands;
+using MegaCrit.Sts2.Core.Context;
 using MegaCrit.Sts2.Core.Entities.Creatures;
 using MegaCrit.Sts2.Core.Entities.Players;
+using MegaCrit.Sts2.Core.Entities.Relics;
 using MegaCrit.Sts2.Core.GameActions.Multiplayer;
 using MegaCrit.Sts2.Core.Models;
 using MegaCrit.Sts2.Core.Models.Relics;
@@ -15,6 +17,18 @@ public class StorybookSingleton() : CustomSingletonModel(HookType.Run)
 {
     public static readonly SavedSpireField<Storybook, bool> Used = new(() => false, MainFile.ModId + ".Used");
 
+    [HarmonyPatch(typeof(RelicModel), nameof(RelicModel.IsUsedUp), MethodType.Getter)]
+    internal static class IsUsedUpPatch
+    {
+        internal static void Postfix(RelicModel __instance, ref bool __result)
+        {
+            if (BossedModConfig.Storybook
+                && __instance is Storybook storybook
+                && LocalContext.IsMe(__instance.Owner))
+                __result = Used[storybook];
+        }
+    }
+
     public override async Task AfterRoomEntered(AbstractRoom room)
     {
         if (!BossedModConfig.Storybook) return;
@@ -23,7 +37,10 @@ public class StorybookSingleton() : CustomSingletonModel(HookType.Run)
             return;
         foreach (RelicModel r in player.Relics)
             if (r is Storybook storybook)
+            {
                 Used[storybook] = false;
+                r.Status = RelicStatus.Normal;
+            }
     }
 
     [HarmonyPatch(typeof(CreatureCmd), nameof(CreatureCmd.LoseMaxHp))]
@@ -44,6 +61,7 @@ public class StorybookSingleton() : CustomSingletonModel(HookType.Run)
                 {
                     storybook.Flash();
                     Used[storybook] = true;
+                    storybook.Status = RelicStatus.Disabled;
                     __result = CreatureCmd.GainMaxHp(creature, amount);
                     return false;
                 }

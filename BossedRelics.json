@@ -3,7 +3,7 @@
   "name": "Bossed Relics",
   "author": "Henning Koehler",
   "description": "Improves some of the weaker or inactive relics.",
-  "version": "v1.0.1",
+  "version": "v1.0.2",
   "min_game_version": "0.111.1",
   "has_pck": true,
   "has_dll": true,
