@@ -1,6 +1,6 @@
 ﻿{
   "title": "Bossed Relics",
-  "description": "Improves some of the weaker or inactive relics.",
+  "description": "[h1]Improves some of the weaker or inactive relics.[/h1]\nChanges can be disabled for individual relics in the mod config panel.",
   "visibility": "public",
   "changeNote": "None",
   "tags": ["Modifiers", "Relics"],
