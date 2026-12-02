@@ -24,7 +24,8 @@ public class StorybookSingleton() : CustomSingletonModel(HookType.Run)
         {
             if (BossedModConfig.Storybook
                 && __instance is Storybook storybook
-                && LocalContext.IsMe(__instance.Owner))
+                // cannot use Owner as this screws up relic preview
+                && LocalContext.IsMe(__instance._owner))
                 __result = Used[storybook];
         }
     }
@@ -62,7 +63,8 @@ public class StorybookSingleton() : CustomSingletonModel(HookType.Run)
                     storybook.Flash();
                     Used[storybook] = true;
                     storybook.Status = RelicStatus.Disabled;
-                    __result = CreatureCmd.GainMaxHp(creature, amount);
+                    //__result = CreatureCmd.GainMaxHp(creature, amount);
+                    __result = Task.CompletedTask;
                     return false;
                 }
             return true;

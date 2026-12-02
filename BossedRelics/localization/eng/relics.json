@@ -69,7 +69,7 @@
   "SILVER_CRUCIBLE.bossed": "The first [blue]{Cards}[/blue] card rewards you see are [gold]Upgraded[/gold]. The first Treasure Chest you open is [red]empty[/red]. Increase damage and block of [gold]Upgraded[/gold] cards by [blue]1[/blue].",
   "SILVER_CRUCIBLE.bossed_used": "Increase damage and block of [gold]Upgraded[/gold] cards by [blue]1[/blue].",
   "SMALL_CAPSULE.bossed": "Obtain a random [gold]Relic[/gold]. While you have fewer HP than relics, reduce all damage taken by [blue]1[/blue].",
-  "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. Once per floor when you would lose Max HP, gain an equal amount instead.",
+  "STORYBOOK.bossed": "Add [blue]1[/blue] [gold]Brightest Flame[/gold] to your [gold]Deck[/gold]. The first loss of Max HP each floor is negated.",
   "STORYBOOK.bossed_used": "Already used on this floor.",
   "STRAWBERRY.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "TANXS_WHISTLE.bossed": "Add [blue]1[/blue] [gold]Whistle[/gold] to your [gold]Deck[/gold]. When you shuffle your draw pile, move all [gold]Ancient[/gold] attacks in your [gold]Exhaust[/gold] pile to your [gold]Discard[/gold] pile.",
