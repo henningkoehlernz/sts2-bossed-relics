@@ -46,7 +46,7 @@
   "OLD_COIN.bossed": "Gain [blue]{Gold}[/blue] [gold]Gold[/gold]. Whenever you gain [gold]Gold[/gold], gain [blue]1[/blue] more.",
   "ORRERY.bossed": "Upon pickup, gain [blue]{Cards}[/blue] card {Cards:plural:reward|rewards}. For every [blue]{Cards}[/blue] cards added to your deck, [gold]Upgrade[/gold] a random card.",
   "PAELS_CLAW.bossed": "[gold]Enchant[/gold] all [gold]Defends[/gold] with [purple]{EnchantmentName}[/purple]. Start combat with [blue]3[/blue] [gold]Strength[/gold], but lose [blue]1[/blue] [gold]Strength[/gold] when you play a [purple]{EnchantmentName}[/purple] card.",
-  "PAELS_GROWTH.bossed": "[gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. Whenever you [gold]Upgrade[/gold] a card in your deck, [gold]Upgrade[/gold] all duplicates.",
+  "PAELS_GROWTH.bossed": "[gold]Enchant[/gold] a card with [purple]{EnchantmentName}[/purple]. When you [gold]Upgrade[/gold] a card, [gold]Upgrade[/gold] all duplicates. When you play a card, duplicates cost [blue]1[/blue] less this turn.",
   "PAELS_HORN.bossed": "Add [blue]2[/blue] [gold]Relax[/gold] to your [gold]Deck[/gold]. Whenever you [gold]Exhaust[/gold] an [gold]Ancient[/gold] card, draw [blue]1[/blue] card and gain {energyPrefix:energyIcons(1)}.",
   "PAELS_TOOTH.bossed": "Remove [blue]{Cards}[/blue] {Cards:plural:card|cards} from your [gold]Deck[/gold]. After each combat, randomly add [blue]1[/blue] back [gold]Upgraded[/gold]. When you add or remove a card from your deck, gain [blue]1[/blue] Max HP.{CardTitles.StringValue:cond:\n\nCards devoured:\n{}|}",
   "PANDORAS_BOX.bossed": "[gold]Transform[/gold] ALL [blue]X[/blue] [gold]Strikes[/gold] and [gold]Defends[/gold]. At the start of turn [blue]X+1[/blue] and after, play the top card of your draw pile.",
