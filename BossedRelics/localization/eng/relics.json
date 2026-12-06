@@ -1,7 +1,7 @@
 {
   "ALCHEMICAL_COFFER.bossed": "Upon pickup, gain [blue]{PotionSlots}[/blue] potion slots filled with random [gold]Potions[/gold]. When you use a [gold]Potion[/gold], heal [green]5[/green] HP. Potion prices are reduced by [blue]50%[/blue].",
   "ARCANE_SCROLL.bossed": "Obtain a random [gold]Rare Card[/gold] to add to your [gold]Deck[/gold]. Gain {energyPrefix:energyIcons(1)} the second time you play a [gold]Rare Card[/gold] each combat.",
-  "ARCHAIC_TOOTH.bossed": "[gold]Transform[/gold] {StarterCard.StringValue:cond:[gold]{StarterCard}[/gold] into [gold]{AncientCard}[/gold]|a starter card into an ancient version}. Gain {energyPrefix:energyIcons(1)} whenever you play an [gold]Ancient[/gold] card.",
+  "ARCHAIC_TOOTH.bossed": "[gold]Transform[/gold] {StarterCard.StringValue:cond:[gold]{StarterCard}[/gold] into [gold]{AncientCard}[/gold]|a starter card into an ancient version}. Gain {energyPrefix:energyIcons(1)} the first time you play an [gold]Ancient[/gold] card each turn.",
   "ASTROLABE.bossed": "[gold]Transform[/gold] [blue]{Cards}[/blue] {Cards:plural:card|cards}, then [gold]Upgrade[/gold] them. [gold]Upgrade[/gold] the first [gold]Unupgraded[/gold] card you draw each turn. If it cannot be [gold]Upgraded[/gold], [gold]Exhaust[/gold] it.",
   "BEAUTIFUL_BRACELET.bossed": "[gold]Enchant[/gold] [blue]{Cards}[/blue] random {Cards:plural:card|cards} in your [gold]Deck[/gold] with [purple]Swift {Swift}[/purple]. Whenever you draw a card during your turn, gain [blue]1[/blue] [gold]Block[/gold] and deal [blue]1[/blue] [gold]Damage[/gold] to all enemies.",
   "CALLING_BELL.bossed": "Obtain a unique [red]Curse[/red] and [blue]{Relics}[/blue] [gold]Relics[/gold]. When you draw a [red]Curse[/red], deal [blue]3[/blue] [gold]Damage[/gold] to all enemies.",
