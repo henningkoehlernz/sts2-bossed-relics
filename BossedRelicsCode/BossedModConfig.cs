@@ -77,6 +77,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool TanxsWhistle { get; set; } = true;
    public static bool TinyMailbox { get; set; } = true;
    public static bool TouchOfOrobas { get; set; } = true;
+   public static bool ToyBox { get; set; } = true;
    public static bool TriBoomerang { get; set; } = true;
    public static bool WarPaint { get; set; } = true;
    public static bool Whetstone { get; set; } = true;
