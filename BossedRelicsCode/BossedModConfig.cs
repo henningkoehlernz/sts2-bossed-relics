@@ -53,6 +53,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool PaelsClaw { get; set; } = true;
    public static bool PaelsGrowth { get; set; } = true;
    public static bool PaelsHorn { get; set; } = true;
+   public static bool PaelsLegion { get; set; } = true;
    public static bool PaelsTooth { get; set; } = true;
    public static bool PandorasBox { get; set; } = true;
    public static bool Pear { get; set; } = true;
