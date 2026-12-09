@@ -40,10 +40,7 @@ public class AstrolabeSingleton() : CustomSingletonModel(HookType.Combat)
             if (r.Status == RelicStatus.Disabled)
                 continue;
             r.Flash();
-            if (card.IsUpgradable)
-                CardCmd.Upgrade(card);
-            else
-                await CardCmd.Exhaust(choiceContext, card);
+            await CardCmd.Exhaust(choiceContext, card);
             r.Status = RelicStatus.Disabled;
             return;
         }
