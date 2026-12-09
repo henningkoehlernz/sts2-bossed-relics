@@ -1,6 +1,6 @@
 ﻿{
   "title": "Bossed Relics",
-  "description": "[h1]Improves some of the weaker or inactive relics.[/h1]\nChanges can be disabled for individual relics in the mod config panel.",
+  "description": "[h1]Improves some of the weaker or inactive relics.[/h1]\nChanges can be disabled for individual relics in the mod config panel.\nSource Code available at https://github.com/henningkoehlernz/sts2-bossed-relics.",
   "visibility": "public",
   "changeNote": "None",
   "tags": ["Modifiers", "Relics"],
