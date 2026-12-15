@@ -34,6 +34,7 @@
   "LIZARD_TAIL.bossed": "When your HP would be reduced to [blue]0[/blue], heal to [green]{Heal}%[/green] of your Max HP instead (regrows after [blue]5[/blue] floors).",
   "LIZARD_TAIL.bossed_used": "Regrowing ...",
   "LOOMING_FRUIT.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]3[/green] HP.",
+  "LORDS_PARASOL.bossed": "When you encounter the [gold]Merchant[/gold], immediately obtain EVERYTHING he sells. At the end of your turn, gain [blue]1[/blue] block for every [blue]100[/blue] [gold]Gold[/gold].",
   "LOST_COFFER.bossed": "Gain [blue]1[/blue] card reward and procure [blue]1[/blue] random potion. When you add a card to your deck, gain [blue]1[/blue] Max HP. When you use a potion, heal [blue]1[/blue] HP.",
   "MANGO.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
   "NEOWS_BONES.bossed": "Gain [blue]{Relics}[/blue] random [gold]Neow {Relics:plural:Relic|Relics}[/gold]. Add [blue]{Curses}[/blue] random [red]{Curses:plural:Curse|Curses}[/red] to your [gold]Deck[/gold]. When you [gold]Exhaust[/gold] a [red]Curse[/red], apply [blue]2d6[/blue] [gold]Doom[/gold] to EVERYONE.",
