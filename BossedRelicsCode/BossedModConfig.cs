@@ -18,6 +18,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool DistinguishedCape { get; set; } = true;
    public static bool DollysMirror { get; set; } = true;
    public static bool DowsingRod { get; set; } = true;
+   public static bool Driftwood { get; set; } = true;
    public static bool DustyTome { get; set; } = true;
    public static bool Ectoplasm { get; set; } = true;
    public static bool ElectricShrymp { get; set; } = true;
