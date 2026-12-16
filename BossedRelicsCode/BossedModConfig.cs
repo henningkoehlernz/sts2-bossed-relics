@@ -43,6 +43,7 @@ internal class BossedModConfig : SimpleModConfig
    public static bool LordsParasol { get; set; } = true;
    public static bool LostCoffer { get; set; } = true;
    public static bool Mango { get; set; } = true;
+   public static bool MeatCleaver { get; set; } = true;
    public static bool OldCoin { get; set; } = true;
    public static bool Orrery { get; set; } = true;
    public static bool NeowsBones { get; set; } = true;

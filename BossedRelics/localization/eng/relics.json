@@ -38,6 +38,7 @@
   "LORDS_PARASOL.bossed": "When you encounter the [gold]Merchant[/gold], immediately obtain EVERYTHING he sells. At the end of your turn, convert [blue]1%[/blue] of your [gold]Gold[/gold] into block.",
   "LOST_COFFER.bossed": "Gain [blue]1[/blue] card reward and procure [blue]1[/blue] random potion. When you add a card to your deck, gain [blue]1[/blue] Max HP. When you use a potion, heal [blue]1[/blue] HP.",
   "MANGO.bossed": "Raise your Max HP by [blue]{MaxHp}[/blue]. At the end of combat, heal [green]1[/green] HP.",
+  "MEAT_CLEAVER.bossed": "You may [gold]Cook[/gold] at Rest Sites. Counts as Resting.",
   "NEOWS_BONES.bossed": "Gain [blue]{Relics}[/blue] random [gold]Neow {Relics:plural:Relic|Relics}[/gold]. Add [blue]{Curses}[/blue] random [red]{Curses:plural:Curse|Curses}[/red] to your [gold]Deck[/gold]. When you [gold]Exhaust[/gold] a [red]Curse[/red], apply [blue]2d6[/blue] [gold]Doom[/gold] to EVERYONE.",
   "NEOWS_SACRIFICE.bossed": "Procure [blue]1[/blue] [gold]Ambergris[/gold] and add [blue]1[/blue] [red]Guilty[/red] to your [gold]Deck[/gold]. Combat rewards have a chance to include extra [gold]Ambergris[/gold].",
   "NEOWS_TALISMAN.bossed": "[gold]Upgrade[/gold] [blue]1[/blue] of your [gold]Strikes[/gold] and [blue]1[/blue] of your [gold]Defends[/gold]. Increase damage and block of [gold]Upgraded[/gold] basic cards by [blue]1[/blue].",
