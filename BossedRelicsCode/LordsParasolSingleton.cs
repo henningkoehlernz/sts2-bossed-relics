@@ -18,6 +18,7 @@ public class LordsParasolSingleton() : CustomSingletonModel(HookType.Combat)
             if (block > 0)
             {
                 r.Flash();
+                await PlayerCmd.LoseGold(block, r.Owner);
                 await CreatureCmd.GainBlock(r.Owner.Creature, block, ValueProp.Unpowered, null);
             }
         }
